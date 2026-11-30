@@ -142,12 +142,12 @@ byId("timer-reset").addEventListener("click", resetTimer);
 resetTimer();
 
 const assessments = {
-  Listening: { target: 32, max: 40, step: 1, eligible: "fresh", sources: ["fresh", "repeat"], title: "Listening" },
-  Reading: { target: 32, max: 40, step: 1, eligible: "fresh", sources: ["fresh", "repeat"], title: "Academic Reading" },
+  Listening: { target: 32, max: 40, step: 1, eligible: "fresh", sources: ["fresh", "repeat", "practice"], title: "Listening" },
+  Reading: { target: 32, max: 40, step: 1, eligible: "fresh", sources: ["fresh", "repeat", "practice"], title: "Academic Reading" },
   Writing: { target: 7, max: 9, step: 0.5, eligible: "reviewer", sources: ["reviewer", "self"], title: "Writing" },
   Speaking: { target: 7, max: 9, step: 0.5, eligible: "reviewer", sources: ["reviewer", "self"], title: "Speaking" },
 };
-const sourceLabels = { fresh: "Fresh timed paper", repeat: "Repeated paper", reviewer: "Reviewer estimate", self: "Self estimate" };
+const sourceLabels = { fresh: "Fresh timed paper", repeat: "Repeated paper", practice: "On-site practice", reviewer: "Reviewer estimate", self: "Self estimate" };
 const form = byId("log-form");
 const fields = form.elements;
 const scoreField = fields.namedItem("score");

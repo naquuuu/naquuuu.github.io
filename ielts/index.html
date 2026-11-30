@@ -5,20 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="theme-color" content="#f7f3eb">
-  <meta name="description" content="An IELTS Academic study plan for 31 December 2026, targeting Band 7 in every skill.">
+  <meta name="description" content="Original IELTS Academic practice, worked examples, and a study plan for 31 December 2026.">
   <title>IELTS Academic study desk · naquuuu</title>
   <link rel="canonical" href="https://naquuuu.xyz/ielts/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=20261103xyz">
+  <link rel="stylesheet" href="./style.css?v=20261103xyz&amp;edition=materials">
   <script src="./plan.js?v=20261103xyz" defer></script>
-  <script src="./app.js?v=20261103xyz" defer></script>
+  <script src="./app.js?v=20261103xyz&amp;edition=materials" defer></script>
+  <script src="./material-data.js?v=20261103xyz" defer></script>
+  <script src="./writing.js?v=20261103xyz" defer></script>
+  <script src="./materials.js?v=20261103xyz" defer></script>
 </head>
 <body>
   <a class="skip" href="#main-content">Skip to content</a>
   <header class="masthead">
     <a class="brand" href="../blog/">← naquuuu / notes</a>
     <nav aria-label="Study desk">
-      <a href="#plan">Plan</a><a href="#practice">Practice</a><a href="#log">Log</a><a href="#resources">Resources</a>
+      <a href="#materials">Materials</a><a href="#plan">Plan</a><a href="#log">Log</a><a href="#resources">Resources</a>
     </nav>
   </header>
   <main id="main-content">
@@ -27,7 +30,7 @@
         <p class="eyebrow">24 November to 31 December 2026</p>
         <h1 id="page-title">IELTS Academic<br>study desk</h1>
         <p class="lede">Aim for <strong>7.0 or higher in every skill</strong>. Start with a timed baseline, then use fresh tests and reviewer feedback to decide what to practise next.</p>
-        <a class="button primary" href="#plan">Open the study plan</a>
+        <div class="button-row"><a class="button primary" href="#materials">Start practising</a><a class="button" href="#plan">View the study plan</a></div>
       </div>
       <dl class="target-card">
         <div><dt>Listening</dt><dd>7.0+</dd></div>
@@ -37,7 +40,38 @@
       </dl>
     </section>
 
-    <noscript><p class="notice">Enable JavaScript for the dated plan, timer and study log. The practice guides and resource links are available below.</p></noscript>
+    <noscript><p class="notice">Enable JavaScript to open the practice exercises, timer, dated plan and study log.</p></noscript>
+
+    <section id="materials" class="section" aria-labelledby="materials-title">
+      <div class="section-head">
+        <div><h2 id="materials-title">Practice materials</h2><p>Four skills, with original questions, audio, worked answers, and feedback you can use on your next attempt.</p></div>
+      </div>
+      <div class="material-nav" role="group" aria-label="Choose a skill">
+        <button type="button" data-material="listening" aria-pressed="true">Listening</button>
+        <button type="button" data-material="reading" aria-pressed="false">Academic Reading</button>
+        <button type="button" data-material="writing" aria-pressed="false">Writing</button>
+        <button type="button" data-material="speaking" aria-pressed="false">Speaking</button>
+      </div>
+      <div id="practice" class="material-timer" aria-label="Practice timer">
+        <label for="timer-preset">Timer</label>
+        <select id="timer-preset">
+          <option value="1800">Listening · 30 min</option>
+          <option value="3600">Full Reading or Writing · 60 min</option>
+          <option value="1080">Reading passage 1 · 18 min</option>
+          <option value="1200">Reading passage 2 or Writing Task 1 · 20 min</option>
+          <option value="1320">Reading passage 3 · 22 min</option>
+          <option value="2400">Writing Task 2 · 40 min</option>
+          <option value="60">Speaking Part 2 preparation · 1 min</option>
+          <option value="120">Speaking Part 2 answer · 2 min</option>
+          <option value="840">Speaking mock · 14 min</option>
+        </select>
+        <div id="timer-display" role="timer" aria-live="off">30:00</div>
+        <button id="timer-start" class="primary" type="button">Start</button>
+        <button id="timer-reset" type="button">Reset</button>
+        <p class="status" id="timer-status" role="status"></p>
+      </div>
+      <div id="material-workspace"></div>
+    </section>
 
     <section id="plan" class="section" aria-labelledby="plan-title">
       <div class="section-head">
@@ -57,6 +91,7 @@
             <h3 id="day-title">Start with a diagnostic</h3>
           </div>
           <ul id="day-tasks"></ul>
+          <a id="day-material-link" href="#materials">Open practice for this session</a>
           <div class="completion">
             <label><input id="complete-day" type="checkbox"> Mark day complete</label>
             <span id="day-progress" role="status"></span>
@@ -65,75 +100,11 @@
         <aside class="panel">
           <h3>Before the first mock</h3>
           <p>The plan assumes IELTS Academic. If your provider calls it an institutional test, confirm the format, who issues the result and whether your institution accepts it.</p>
-          <p>Keep a fresh paper for each mock. Arrange Writing and Speaking feedback early so you have time for a revision and a second attempt. After each mock, give the next flexible session to the weakest skill and check the same error type on fresh material.</p>
+          <p><a href="#materials">Open the on-site materials</a> for your first practice set. Keep a fresh paper for each scored mock. Arrange Writing and Speaking feedback early so you have time for a revision and a second attempt. After each mock, give the next flexible session to the weakest skill and check the same error type on fresh material.</p>
           <p><a href="https://ielts.idp.com/indonesia/about/which-test-do-i-take/academic">IELTS Academic in Indonesia</a></p>
         </aside>
       </div>
     </section>
-
-    <section id="practice" class="section" aria-labelledby="practice-title">
-      <div class="section-head">
-        <div><h2 id="practice-title">Timed practice</h2><p>Open an official practice set and choose the timer for your task.</p></div>
-        <a href="https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic">British Council practice tests ↗</a>
-      </div>
-      <div class="practice-grid">
-        <div class="panel timer">
-          <label for="timer-preset">Practice timer</label>
-          <select id="timer-preset">
-            <option value="1800">Listening · 30 min</option>
-            <option value="3600">Reading or full Writing · 60 min</option>
-            <option value="1200">Academic Writing Task 1 · 20 min</option>
-            <option value="2400">Writing Task 2 · 40 min</option>
-            <option value="60">Speaking Part 2 preparation · 1 min</option>
-            <option value="120">Speaking Part 2 answer · 2 min</option>
-            <option value="840">Speaking mock · 14 min</option>
-          </select>
-          <div id="timer-display" role="timer" aria-live="off">30:00</div>
-          <div class="button-row">
-            <button id="timer-start" class="primary" type="button">Start</button>
-            <button id="timer-reset" type="button">Reset</button>
-          </div>
-          <p class="status" id="timer-status" role="status"></p>
-        </div>
-        <div class="skill-guide">
-          <article class="panel"><h3>Listening</h3><p>Play the recording once. Review the transcript for missed paraphrases and distractors. Check spelling, plurals and word limits.</p></article>
-          <article class="panel"><h3>Academic Reading</h3><p>Finish 40 questions in 60 minutes. For each mistake, find the supporting line or explain why the text gives too little information.</p></article>
-          <article class="panel"><h3>Writing</h3><p>Task 1 gets 20 minutes and at least 150 words. Give a clear overview and compare key features. Task 2 gets 40 minutes and at least 250 words. Answer every part and develop a clear position. Task 2 counts twice.</p><a href="https://ielts.org/cdn/ielts-guides/ielts-writing-band-descriptors.pdf">Writing descriptors</a></article>
-          <article class="panel"><h3>Speaking</h3><p>Record all three parts. In Part 2, prepare for one minute and aim to speak for up to two. In Part 3, support opinions with reasons and examples. Review fluency, vocabulary, grammar and pronunciation.</p><a href="https://ielts.org/cdn/ielts-guides/ielts-speaking-band-descriptors.pdf">Speaking descriptors</a></article>
-        </div>
-      </div>
-    </section>
-
-    <details class="panel drills">
-      <summary>Original Writing and Speaking prompts</summary>
-      <div class="drill-grid">
-        <article>
-          <h3>Academic Writing Task 1</h3>
-          <p>The table shows the percentage of commuters using public transport in three fictional cities. Summarise the main features and make relevant comparisons.</p>
-          <table>
-            <caption>Public transport share of commuters (%)</caption>
-            <thead><tr><th scope="col">City</th><th scope="col">2010</th><th scope="col">2015</th><th scope="col">2020</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">A</th><td>24</td><td>31</td><td>39</td></tr>
-              <tr><th scope="row">B</th><td>47</td><td>43</td><td>38</td></tr>
-              <tr><th scope="row">C</th><td>31</td><td>32</td><td>34</td></tr>
-            </tbody>
-          </table>
-        </article>
-        <article>
-          <h3>Writing Task 2</h3>
-          <p>Some people believe cities should make public transport free. Others think the same funding would be better spent on improving the service. Discuss both views and give your own opinion.</p>
-        </article>
-        <article>
-          <h3>Speaking mock</h3>
-          <ol>
-            <li><strong>Part 1.</strong> How do you usually get around your area? What do you like about that way of travelling? Has your routine changed recently?</li>
-            <li><strong>Part 2.</strong> Describe a journey that took longer than you expected. Say where you were going, what caused the delay, what you did while waiting, and how you felt about the journey.</li>
-            <li><strong>Part 3.</strong> Why do people still drive when public transport is available? How might employers reduce congestion? What trade-offs arise when cities limit private cars?</li>
-          </ol>
-        </article>
-      </div>
-    </details>
 
     <section id="log" class="section" aria-labelledby="log-title">
       <div class="section-head"><div><h2 id="log-title">Scores and mistakes</h2><p>Entries and study progress are saved in this browser.</p></div></div>
@@ -145,9 +116,9 @@
               <label>Date<input type="date" name="date" required min="2026-11-24" max="2026-12-31"></label>
               <label>Skill<select name="skill"><option>Listening</option><option>Reading</option><option>Writing</option><option>Speaking</option></select></label>
               <label>Score<input type="number" name="score" min="0" max="40" step="1" required aria-describedby="score-help"></label>
-              <label>Source<select name="source" required><option value="fresh">Fresh timed paper</option><option value="repeat">Repeated paper</option><option value="reviewer">Reviewer estimate</option><option value="self">Self estimate</option></select></label>
+              <label>Source<select name="source" required><option value="fresh">Fresh timed paper</option><option value="repeat">Repeated paper</option><option value="practice">On-site practice</option><option value="reviewer">Reviewer estimate</option><option value="self">Self estimate</option></select></label>
             </div>
-            <p id="score-help" class="hint">Use /40 for Listening and Academic Reading. Use bands for Writing and Speaking.</p>
+            <p id="score-help" class="hint">Use /40 for Listening and Academic Reading, and bands for Writing and Speaking. Select On-site practice for these exercises.</p>
             <label>What will you practise next?<textarea name="note" rows="3" maxlength="400" placeholder="Paper or prompt, error, evidence, next drill"></textarea></label>
             <button class="primary" type="submit">Save attempt</button>
             <p id="log-status" class="status" role="status"></p>
@@ -164,7 +135,7 @@
     </section>
 
     <section id="resources" class="section" aria-labelledby="resource-title">
-      <div class="section-head"><div><h2 id="resource-title">Resource library</h2><p>Use official material for baseline and mock scores. GitHub projects add tools for extra practice.</p></div></div>
+      <div class="section-head"><div><h2 id="resource-title">Resource library</h2><p>Use the official materials for calibrated checks and additional fresh tests. GitHub projects offer more ways to practise.</p></div></div>
       <div class="resource-grid">
         <article class="panel">
           <h3>Official practice and feedback</h3>
