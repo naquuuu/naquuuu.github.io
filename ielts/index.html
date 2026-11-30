@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
   <meta name="theme-color" content="#f7f3eb">
-  <meta name="description" content="Original IELTS Academic practice, worked examples, and a study plan for 31 December 2026.">
+  <meta name="description" content="Original IELTS Academic practice, worked examples, and a study plan you can start any day.">
   <title>IELTS Academic study desk · naquuuu</title>
   <link rel="canonical" href="https://naquuuu.xyz/ielts/">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=20261103xyz&amp;edition=materials">
-  <script src="./plan.js?v=20261103xyz" defer></script>
-  <script src="./app.js?v=20261103xyz&amp;edition=materials" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20261103xyz&amp;edition=relative">
+  <script src="./plan.js?v=20261103xyz&amp;edition=relative" defer></script>
+  <script src="./app.js?v=20261103xyz&amp;edition=relative" defer></script>
   <script src="./material-data.js?v=20261103xyz" defer></script>
   <script src="./writing.js?v=20261103xyz" defer></script>
   <script src="./materials.js?v=20261103xyz" defer></script>
@@ -27,7 +27,7 @@
   <main id="main-content">
     <section class="hero" aria-labelledby="page-title">
       <div>
-        <p class="eyebrow">24 November to 31 December 2026</p>
+        <p class="eyebrow">Start on any day</p>
         <h1 id="page-title">IELTS Academic<br>study desk</h1>
         <p class="lede">Aim for <strong>7.0 or higher in every skill</strong>. Start with a timed baseline, then use fresh tests and reviewer feedback to decide what to practise next.</p>
         <div class="button-row"><a class="button primary" href="#materials">Start practising</a><a class="button" href="#plan">View the study plan</a></div>
@@ -40,7 +40,7 @@
       </dl>
     </section>
 
-    <noscript><p class="notice">Enable JavaScript to open the practice exercises, timer, dated plan and study log.</p></noscript>
+    <noscript><p class="notice">Enable JavaScript to open the practice exercises, timer, study plan and score log.</p></noscript>
 
     <section id="materials" class="section" aria-labelledby="materials-title">
       <div class="section-head">
@@ -75,14 +75,14 @@
 
     <section id="plan" class="section" aria-labelledby="plan-title">
       <div class="section-head">
-        <div><h2 id="plan-title">Study plan</h2><p>Begin with a two-day baseline. Set aside about 90 minutes for a regular study day and a longer block for mocks.</p></div>
-        <button type="button" id="today-button">Go to today</button>
+        <div><h2 id="plan-title">Study plan</h2><p>Start with Day 1 and continue at your own pace. Set aside about 90 minutes for a regular session and a longer block for mocks.</p></div>
+        <button type="button" id="today-button">Next unfinished day</button>
       </div>
       <div class="plan-grid">
         <article class="panel day-panel">
           <div class="date-controls">
             <button type="button" id="prev-day" aria-label="Previous study day">←</button>
-            <label class="sr-only" for="study-date">Study date</label>
+            <label class="sr-only" for="study-date">Study day</label>
             <select id="study-date"></select>
             <button type="button" id="next-day" aria-label="Next study day">→</button>
           </div>
@@ -98,6 +98,10 @@
           </div>
         </article>
         <aside class="panel">
+          <h3>Your exam</h3>
+          <label for="exam-date">Exam date (optional)</label>
+          <input type="date" id="exam-date" aria-describedby="plan-pacing">
+          <p id="plan-pacing" class="hint" role="status"></p>
           <h3>Before the first mock</h3>
           <p>The plan assumes IELTS Academic. If your provider calls it an institutional test, confirm the format, who issues the result and whether your institution accepts it.</p>
           <p><a href="#materials">Open the on-site materials</a> for your first practice set. Keep a fresh paper for each scored mock. Arrange Writing and Speaking feedback early so you have time for a revision and a second attempt. After each mock, give the next flexible session to the weakest skill and check the same error type on fresh material.</p>
@@ -113,7 +117,7 @@
           <h3>Log an attempt</h3>
           <form id="log-form">
             <div class="fields">
-              <label>Date<input type="date" name="date" required min="2026-11-24" max="2026-12-31"></label>
+              <label>Date<input type="date" name="date" required></label>
               <label>Skill<select name="skill"><option>Listening</option><option>Reading</option><option>Writing</option><option>Speaking</option></select></label>
               <label>Score<input type="number" name="score" min="0" max="40" step="1" required aria-describedby="score-help"></label>
               <label>Source<select name="source" required><option value="fresh">Fresh timed paper</option><option value="repeat">Repeated paper</option><option value="practice">On-site practice</option><option value="reviewer">Reviewer estimate</option><option value="self">Self estimate</option></select></label>

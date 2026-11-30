@@ -1,30 +1,27 @@
-/* IELTS Academic preparation plan, exam 2026-12-31.
+/* IELTS Academic preparation plan.
    Classic script: exposes the global const PLAN. */
 const PLAN = [
   {
-    date: "2026-11-24",
     phase: "Baseline",
     title: "Baseline diagnostics: Listening and Reading",
     minutes: 110,
     tasks: [
       "Take one timed official IELTS Listening test (about 30 minutes, using the timing for your booked test format); score it out of 40 and list the question types you missed.",
       "Take one timed Academic Reading set of three passages in 60 minutes; score it out of 40 and mark repeated error patterns.",
-      "Log both raw scores and identify one recurring error per skill. Compare all four skills after tomorrow’s baseline."
+      "Log both raw scores and identify one recurring error per skill. Compare all four skills after the next baseline session."
     ]
   },
   {
-    date: "2026-11-25",
     phase: "Baseline",
     title: "Baseline diagnostics: Writing and Speaking",
     minutes: 90,
     tasks: [
       "Write Task 1 in 20 minutes (150+ words with an overview) and Task 2 in 40 minutes (250+ words answering every part); Task 2 counts twice when ranking the writing gap.",
       "Record a full Speaking test: Part 1, Part 2 for 2 minutes and Part 3; self-rate fluency, vocabulary, grammar and pronunciation out of 9.",
-      "Arrange rubric-based Writing and Speaking feedback. Set aside fresh official or Cambridge Academic papers for 6, 13, 20 and 27 December."
+      "Arrange rubric-based Writing and Speaking feedback. Set aside fresh official or Cambridge Academic papers for the four full mocks."
     ]
   },
   {
-    date: "2026-11-26",
     phase: "Technique",
     title: "Technique: Listening form, table and note completion",
     minutes: 90,
@@ -35,7 +32,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-11-27",
     phase: "Technique",
     title: "Technique: Reading True/False/Not Given",
     minutes: 90,
@@ -46,7 +42,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-11-28",
     phase: "Technique",
     title: "Technique: Writing Task 1 overview and trends",
     minutes: 90,
@@ -57,7 +52,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-11-29",
     phase: "Technique",
     title: "Technique: Writing Task 2 introductions and planning",
     minutes: 90,
@@ -68,7 +62,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-11-30",
     phase: "Technique",
     title: "Technique: Speaking Part 2 long turn",
     minutes: 90,
@@ -79,7 +72,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-01",
     phase: "Technique",
     title: "Technique: Listening multiple choice and maps",
     minutes: 90,
@@ -90,7 +82,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-02",
     phase: "Technique",
     title: "Technique: Reading matching headings and summaries",
     minutes: 90,
@@ -101,7 +92,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-03",
     phase: "Technique",
     title: "Technique: Writing Task 1 charts and processes",
     minutes: 90,
@@ -112,7 +102,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-04",
     phase: "Technique",
     title: "Technique: Writing Task 2 body paragraphs",
     minutes: 90,
@@ -123,30 +112,27 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-05",
     phase: "Technique",
     title: "Technique: Speaking Part 3 discussion",
     minutes: 90,
     tasks: [
       "Practise Part 3 on three topics; answer each question in 45 to 60 seconds with reason, example and concession.",
       "Record and review for grammar range, precise vocabulary and natural linking; repeat one set with improvements.",
-      "Weakest-skill block: 20 minutes; log repeated errors before tomorrow's mock."
+      "Weakest-skill block: 20 minutes; log repeated errors before the next mock."
     ]
   },
   {
-    date: "2026-12-06",
     phase: "Technique",
     title: "Mock 1: fresh full test (Listening, Reading, Writing, Speaking)",
     minutes: 180,
     tasks: [
       "Sit a timed fresh mock with official IELTS or British Council material (or a fresh Cambridge Academic paper): full Listening, then Academic Reading in 60 minutes, no pauses.",
       "Write Task 1 in 20 minutes (150+ words with overview) and Task 2 in 40 minutes (250+ words, all parts); Task 2 counts twice.",
-      "Record the full three-part Speaking test in one sitting; if that is impossible today, do it first thing on Dec 7.",
-      "Score every section, log the fresh results and repeated mistakes, then name the highest-gap skill for Dec 7."
+      "Record the full three-part Speaking test in one sitting; if that is impossible today, do it first thing in the next session.",
+      "Score every section, log the fresh results and repeated mistakes, then name the highest-gap skill for the review session."
     ]
   },
   {
-    date: "2026-12-07",
     phase: "Timed practice",
     title: "Mock 1 review and weakest-skill repair",
     minutes: 90,
@@ -157,7 +143,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-08",
     phase: "Timed practice",
     title: "Timed Listening: sections 3 and 4",
     minutes: 90,
@@ -168,7 +153,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-09",
     phase: "Timed practice",
     title: "Timed Reading: Passage 3 speed",
     minutes: 90,
@@ -179,7 +163,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-10",
     phase: "Timed practice",
     title: "Timed Writing: Task 1 plus Task 2 planning",
     minutes: 90,
@@ -190,7 +173,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-11",
     phase: "Timed practice",
     title: "Timed Speaking: full three-part interview",
     minutes: 90,
@@ -201,30 +183,27 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-12",
     phase: "Timed practice",
     title: "Timed mixed Reading and Listening",
     minutes: 90,
     tasks: [
       "Do two Reading passages in 35 minutes, then Listening sections 2 and 3 in 20 minutes, all fresh.",
       "Mark and classify errors, then redo the weakest question type on fresh material.",
-      "Book a human reviewer for mock 2 writing and speaking and confirm feedback will arrive by Dec 28."
+      "Book a human reviewer for mock 2 writing and speaking and confirm feedback will arrive before the final review."
     ]
   },
   {
-    date: "2026-12-13",
     phase: "Timed practice",
     title: "Mock 2: fresh full test (Listening, Reading, Writing, Speaking)",
     minutes: 180,
     tasks: [
       "Sit a timed fresh mock 2 with official or fresh Cambridge material: full Listening, then Academic Reading in 60 minutes, no pauses.",
       "Write Task 1 in 20 minutes (150+ words with overview) and Task 2 in 40 minutes (250+ words, all parts); Task 2 counts twice.",
-      "Record the three-part Speaking test today or first thing on Dec 14; score Listening and Reading with the answer keys and send Writing and Speaking for review.",
+      "Record the three-part Speaking test today or first thing in the next session; score Listening and Reading with the answer keys and send Writing and Speaking for review.",
       "Log scores, compare them with mock 1, and name the highest-gap skill for the coming week."
     ]
   },
   {
-    date: "2026-12-14",
     phase: "Timed practice",
     title: "Mock 2 review and weakest-skill repair",
     minutes: 90,
@@ -235,7 +214,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-15",
     phase: "Timed practice",
     title: "Timed Writing: full Task 2 essay",
     minutes: 90,
@@ -246,7 +224,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-16",
     phase: "Timed practice",
     title: "Timed Listening: maps and matching",
     minutes: 90,
@@ -257,7 +234,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-17",
     phase: "Timed practice",
     title: "Timed Reading: full set in 60 minutes",
     minutes: 90,
@@ -268,18 +244,16 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-18",
     phase: "Timed practice",
     title: "Timed Writing Task 1 and Speaking Part 2",
     minutes: 90,
     tasks: [
       "Write Task 1 in 20 minutes, 150+ words with an overview and comparisons; check the word count.",
       "Deliver three Part 2 talks with 1 minute preparation; record, review and redo the weakest one.",
-      "Send one Task 1 and one Task 2 to a human reviewer and apply the feedback on Dec 19."
+      "Send one Task 1 and one Task 2 to a human reviewer and apply the feedback in the next session."
     ]
   },
   {
-    date: "2026-12-19",
     phase: "Timed practice",
     title: "Timed Speaking Part 3 and Listening review",
     minutes: 90,
@@ -290,30 +264,27 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-20",
     phase: "Timed practice",
     title: "Mock 3: fresh full test (Listening, Reading, Writing, Speaking)",
     minutes: 180,
     tasks: [
       "Sit a timed fresh mock 3 with official or fresh Cambridge material: full Listening, then Academic Reading in 60 minutes, no pauses.",
       "Write Task 1 in 20 minutes (150+ words with overview) and Task 2 in 40 minutes (250+ words, all parts); Task 2 counts twice.",
-      "Record the three-part Speaking test today or first thing on Dec 21; score Listening and Reading, then request Writing and Speaking feedback.",
+      "Record the three-part Speaking test today or first thing in the next session; score Listening and Reading, then request Writing and Speaking feedback.",
       "Log fresh scores, compare the trend, and choose the weakest skill for final rehearsal."
     ]
   },
   {
-    date: "2026-12-21",
     phase: "Final rehearsal",
     title: "Mock 3 review and final weak-skill plan",
     minutes: 90,
     tasks: [
       "Review mock 3 errors and redo the missed question types on fresh material.",
       "Weakest-skill block: 45 minutes on the highest-gap skill.",
-      "Write down the three repeated mistakes to fix before Dec 27 and confirm the Dec 28 reviewer slot."
+      "Write down the three repeated mistakes to fix before the final mock and confirm the reviewer feedback slot."
     ]
   },
   {
-    date: "2026-12-22",
     phase: "Final rehearsal",
     title: "Final rehearsal: Writing Task 1 and Task 2",
     minutes: 90,
@@ -324,7 +295,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-23",
     phase: "Final rehearsal",
     title: "Final rehearsal: Listening and Reading accuracy",
     minutes: 90,
@@ -335,7 +305,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-24",
     phase: "Final rehearsal",
     title: "Final rehearsal: Speaking with review",
     minutes: 90,
@@ -346,7 +315,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-25",
     phase: "Final rehearsal",
     title: "Final rehearsal: weak-skill repair on fresh material",
     minutes: 90,
@@ -357,30 +325,27 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-26",
     phase: "Final rehearsal",
     title: "Final rehearsal: light mixed drill and error-log audit",
     minutes: 60,
     tasks: [
       "Do 20 fresh Listening questions and one fresh Reading passage under strict timing.",
-      "Audit the mistake log: mark each pattern fixed, recurring or new, and set the Dec 27 focus.",
-      "Prepare mock 4 materials, timer and a quiet room for tomorrow."
+      "Audit the mistake log: mark each pattern fixed, recurring or new, and set the focus for the final mock.",
+      "Prepare mock 4 materials, timer and a quiet room for the next session."
     ]
   },
   {
-    date: "2026-12-27",
     phase: "Final rehearsal",
     title: "Mock 4: fresh full test (Listening, Reading, Writing, Speaking)",
     minutes: 180,
     tasks: [
       "Sit a timed fresh mock 4 in exam conditions with official or fresh Cambridge material: full Listening, then Academic Reading in 60 minutes.",
       "Write Task 1 in 20 minutes (150+ words with overview) and Task 2 in 40 minutes (250+ words, all parts); Task 2 counts twice.",
-      "Record the three-part Speaking test today or first thing on Dec 28; score Listening and Reading, then send Writing and Speaking to your reviewer.",
+      "Record the three-part Speaking test today or first thing in the next session; score Listening and Reading, then send Writing and Speaking to your reviewer.",
       "Log final mock scores and the mistakes still repeating for the reviewer."
     ]
   },
   {
-    date: "2026-12-28",
     phase: "Final rehearsal",
     title: "Reviewer feedback and final fixes",
     minutes: 60,
@@ -391,7 +356,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-29",
     phase: "Taper",
     title: "Taper: light review of the personal error list",
     minutes: 45,
@@ -402,7 +366,6 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-30",
     phase: "Taper",
     title: "Taper: short confidence session",
     minutes: 45,
@@ -413,12 +376,11 @@ const PLAN = [
     ]
   },
   {
-    date: "2026-12-31",
     phase: "Exam",
-    title: "Exam day: IELTS Academic test",
+    title: "Exam-day checklist",
     minutes: 180,
     tasks: [
-      "Arrive early with ID and confirmation; the Speaking test may be today or another date, so keep Part 2 and Part 3 structures ready.",
+      "Arrive early with ID and confirmation; the Speaking test may be today or on a separate occasion, so keep Part 2 and Part 3 structures ready.",
       "Listening: read ahead, predict answers and check spelling and word limits.",
       "Reading: spend about 20 minutes per passage, answer every question and leave no blanks.",
       "Writing: Task 1 in 20 minutes with 150+ words and an overview; Task 2 in 40 minutes with 250+ words answering all parts."

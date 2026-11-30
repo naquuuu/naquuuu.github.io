@@ -1,20 +1,30 @@
 "use strict";
 
 const byId = (id) => document.getElementById(id);
-const studyDates = PLAN.map((day) => day.date);
-const firstDate = studyDates[0];
-const lastDate = studyDates.at(-1);
-const jakartaDateFormat = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" });
-const displayDateFormat = new Intl.DateTimeFormat("en-GB", {
-  weekday: "short", day: "numeric", month: "short", timeZone: "UTC",
-});
-const storageKey = "naquuuu-ielts-2026-v1";
+const storageKey = "naquuuu-ielts-v2";
+const legacyStorageKey = "naquuuu-ielts-2026-v1";
+const dayInMilliseconds = 86400000;
 let storageAvailable = true;
-let state = { completed: [], attempts: [] };
+let state = { completed: [], attempts: [], examDate: "" };
+
+function isPlanDay(day) {
+  return Number.isInteger(day) && day >= 1 && day <= PLAN.length;
+}
+
+function legacyDay(date) {
+  // Dates in v1 were anchored to a fixed calendar. Preserve their session positions.
+  return 1 + (Date.parse(date) - Date.UTC(2026, 10, 24)) / dayInMilliseconds;
+}
 
 try {
-  const stored = JSON.parse(localStorage.getItem(storageKey));
-  if (Array.isArray(stored?.completed) && Array.isArray(stored?.attempts)) state = stored;
+  const current = localStorage.getItem(storageKey);
+  const stored = JSON.parse(current ?? localStorage.getItem(legacyStorageKey));
+  if (Array.isArray(stored?.completed) && Array.isArray(stored?.attempts)) {
+    const completed = current ? stored.completed : stored.completed.map(legacyDay);
+    state = { completed: [...new Set(completed.filter(isPlanDay))], attempts: stored.attempts,
+      examDate: typeof stored.examDate === "string" ? stored.examDate : "" };
+    if (!current) save();
+  }
 } catch {
   storageAvailable = false;
 }
@@ -30,10 +40,9 @@ function save() {
 }
 
 function today() {
-  const parts = Object.fromEntries(jakartaDateFormat.formatToParts().map(({ type, value }) => [type, value]));
-  const date = [parts.year, parts.month, parts.day].join("-");
-  if (date < firstDate) return firstDate;
-  return date > lastDate ? lastDate : date;
+  const date = new Date();
+  return [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+    .map((part) => String(part).padStart(2, "0")).join("-");
 }
 
 function listItem(message) {
@@ -42,46 +51,83 @@ function listItem(message) {
   return item;
 }
 
-const dateSelect = byId("study-date");
+const daySelect = byId("study-date");
 const previous = byId("prev-day");
 const next = byId("next-day");
 const complete = byId("complete-day");
-for (const date of studyDates) {
-  dateSelect.add(new Option(displayDateFormat.format(new Date(date)), date));
+const examDate = byId("exam-date");
+const pacing = byId("plan-pacing");
+PLAN.forEach((_, index) => {
+  const day = index + 1;
+  const label = day === PLAN.length ? "Exam-day checklist" : "Day " + day;
+  daySelect.add(new Option(label, String(day)));
+});
+examDate.value = state.examDate;
+
+function renderPacing() {
+  const sessionsLeft = PLAN.length - 1 - state.completed.filter((day) => day < PLAN.length).length;
+  if (!examDate.value) {
+    pacing.textContent = sessionsLeft + " study sessions remaining.";
+    return;
+  }
+  const daysLeft = (Date.parse(examDate.value) - Date.parse(today())) / dayInMilliseconds;
+  if (daysLeft < 0) {
+    pacing.textContent = "Your exam date has passed. You can set a new date.";
+  } else if (daysLeft === 0) {
+    pacing.textContent = "Your exam is today. Open the exam-day checklist.";
+  } else {
+    const days = daysLeft === 1 ? "1 day" : daysLeft + " days";
+    const sessions = sessionsLeft === 1 ? "1 study session" : sessionsLeft + " study sessions";
+    const advice = daysLeft < sessionsLeft ? " Prioritise your weakest skills and combine sessions when you have time." : "";
+    pacing.textContent = days + " until your exam · " + sessions + " remaining." + advice;
+  }
 }
 
 function renderDay() {
-  const index = studyDates.indexOf(dateSelect.value);
-  const day = PLAN[index];
+  const number = Number(daySelect.value);
+  const day = PLAN[number - 1];
   byId("day-phase").textContent = day.phase;
   byId("day-duration").textContent = day.minutes + " min";
   byId("day-title").textContent = day.title;
   byId("day-tasks").replaceChildren(...day.tasks.map(listItem));
-  complete.checked = state.completed.includes(day.date);
+  complete.checked = state.completed.includes(number);
   byId("day-progress").textContent = state.completed.length + " of " + PLAN.length + " complete" +
     (storageAvailable ? "" : " · browser storage unavailable");
-  previous.disabled = index === 0;
-  next.disabled = index === PLAN.length - 1;
+  previous.disabled = number === 1;
+  next.disabled = number === PLAN.length;
+  renderPacing();
 }
 
-function chooseDate(date) {
-  dateSelect.value = date;
+function chooseDay(number) {
+  daySelect.value = String(number);
   renderDay();
 }
 
-dateSelect.addEventListener("change", renderDay);
-byId("today-button").addEventListener("click", () => chooseDate(today()));
-previous.addEventListener("click", () => chooseDate(studyDates[dateSelect.selectedIndex - 1]));
-next.addEventListener("click", () => chooseDate(studyDates[dateSelect.selectedIndex + 1]));
+function nextUnfinishedDay() {
+  const index = PLAN.findIndex((_, index) => !state.completed.includes(index + 1));
+  return index === -1 ? PLAN.length : index + 1;
+}
+
+daySelect.addEventListener("change", renderDay);
+byId("today-button").addEventListener("click", () => chooseDay(nextUnfinishedDay()));
+previous.addEventListener("click", () => chooseDay(Number(daySelect.value) - 1));
+next.addEventListener("click", () => chooseDay(Number(daySelect.value) + 1));
 complete.addEventListener("change", () => {
-  const dates = new Set(state.completed);
-  if (complete.checked) dates.add(dateSelect.value);
-  else dates.delete(dateSelect.value);
-  state.completed = [...dates];
+  const days = new Set(state.completed);
+  const number = Number(daySelect.value);
+  if (complete.checked) days.add(number);
+  else days.delete(number);
+  state.completed = [...days];
   save();
   renderDay();
 });
-chooseDate(today());
+examDate.addEventListener("change", () => {
+  if (!examDate.validity.valid) return;
+  state.examDate = examDate.value;
+  save();
+  renderDay();
+});
+chooseDay(nextUnfinishedDay());
 
 const preset = byId("timer-preset");
 const timerDisplay = byId("timer-display");
@@ -207,7 +253,7 @@ form.addEventListener("submit", (event) => {
   const score = scoreField.valueAsNumber;
   const source = sourceField.value;
   const rule = assessments[skill];
-  if (!studyDates.includes(date) || !rule?.sources.includes(source) ||
+  if (!date || !dateField.validity.valid || !rule?.sources.includes(source) ||
       !Number.isFinite(score) || score < 0 || score > rule.max || !Number.isInteger(score / rule.step)) {
     logStatus.textContent = "Enter a valid study date, score and source.";
     return;
