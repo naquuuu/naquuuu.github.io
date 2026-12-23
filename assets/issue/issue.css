@@ -52,9 +52,9 @@ main{padding:3rem 2.5rem 5rem;overflow:clip}
 /* one rule of working per spread */
 .rule .paper h2{font-size:clamp(1.9rem,3.4vw,3rem)}.rule .paper>p{margin-top:1rem;max-width:33rem}.rule .paper h3{font-size:1.15rem;margin-top:1.8rem;padding-top:1rem;border-top:var(--rule)}.rule .paper h3+p{margin-top:.4rem}.rule{margin-top:3.5rem}.rule .vis{min-height:32rem}
 
-/* what you can press: flashes like a marker pen, then stays marked */
-@keyframes flash{0%{background-size:0 100%;filter:brightness(1.5)}45%{background-size:100% 100%;filter:brightness(1.5)}100%{background-size:100% 100%;filter:none}}
-.go,.list a,.next a,.sheet p a,.sheet li a,.paper p a{background:linear-gradient(var(--mark),var(--mark)) 0 0/0 100% no-repeat}
+/* what you can press blinks once, then keeps a light tint and an arrow */
+@keyframes flash{0%{background-color:rgba(211,32,42,.26);box-shadow:0 0 0 var(--pad,.45rem) rgba(211,32,42,.26)}100%{background-color:rgba(29,47,87,.09);box-shadow:0 0 0 var(--pad,.45rem) rgba(29,47,87,.09)}}
+:is(.go,.list a,.next a,.sheet p a,.sheet li a,.paper p a){border-radius:3px}:is(.sheet p a,.sheet li a,.paper p a):not(.list a){--pad:.15rem}.list a{position:relative}.list a::after{content:"\2192";position:absolute;right:.4rem;top:50%;font:700 1.5rem/1 var(--d);color:var(--red);opacity:0;transform:translate(-.9rem,-50%);transition:opacity .2s,transform .3s var(--ease)}.list a:is(:hover,:focus-visible)::after{opacity:1;transform:translate(0,-50%)}
 :is(.go,.list a,.next a,.sheet p a,.sheet li a,.paper p a):is(:hover,:focus-visible){animation:flash .45s var(--ease) both}
 .next a:is(:hover,:focus-visible){color:var(--navy)}
 .go{display:inline-flex;align-items:center;min-height:44px;font:700 1.15rem/1.2 var(--d);text-underline-offset:.25em;text-decoration-thickness:2px;margin-top:1rem}

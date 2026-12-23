@@ -6,5 +6,5 @@ h1,h2,h3{font-weight:700;letter-spacing:-.035em!important}h1{color:#ece8dc;font-
 main{background:none}.masthead,.hero,footer{color:#ece8dc}.masthead a,footer a{color:#ece8dc}.hero .lede,.hero .eyebrow,footer p{color:#ece8dc}.brand{font:700 1.3rem/1 Archivo,Arial,sans-serif;letter-spacing:-.03em}.masthead{border-color:rgba(236,232,220,.5)}
 .section{background:var(--paper);border:0;margin-top:1.5rem;padding:clamp(1.3rem,4vw,3rem)}.target-card{color:var(--ink);border-color:#d3202a}.day-panel{border-color:#d3202a}
 button,.button,input:not([type=checkbox]),select,textarea,.panel{border-radius:0!important}.primary{background:#d3202a;border-color:#d3202a}
-:is(button,.button):is(:hover,:focus-visible){background:#ffd23f!important;color:#14234a!important;border-color:#14234a}a:hover{background:#ffd23f;color:#14234a!important}
+:is(button,.button):is(:hover,:focus-visible){background:#d3202a!important;color:#fff!important;border-color:#14234a}a:hover{text-decoration-color:#d3202a;text-decoration-thickness:3px}
 .hero .button:not(.primary){background:#ece8dc;color:#14234a}
