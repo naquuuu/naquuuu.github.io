@@ -1,19 +1,17 @@
-<!doctype html>
-<html lang="en" data-theme="light">
-<head>
+<!DOCTYPE html><html lang="en" data-theme="light"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>build your own blog with opencode and a few agents | naquuuu</title>
+<title>Build your own blog with OpenCode and a few agents | naquuuu</title>
 <meta name="description" content="a 19 slide hands-on workshop for the team: free github pages, opencode desktop, a sample repo, and one page built in the room.">
-<meta property="og:image" content="https://naquuuu.xyz/assets/img/naquuuu-og-card.png">
+<meta property="og:image" content="https://naquuuu.xyz/assets/img/naquuuu-issue-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="naquuuu share card: a studio portrait on warm paper with the naquuuu wordmark and the line matter + code.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="build your own blog with opencode and a few agents">
 <meta name="twitter:description" content="a 19 slide hands-on workshop for the team: free github pages, opencode desktop, a sample repo, and one page built in the room.">
-<meta name="twitter:image" content="https://naquuuu.xyz/assets/img/naquuuu-og-card.png">
+<meta name="twitter:image" content="https://naquuuu.xyz/assets/img/naquuuu-issue-card.jpg">
 <meta name="theme-color" content="#fbfbfa">
 <link rel="canonical" href="https://naquuuu.xyz/blog/build-your-own-blog-with-opencode/">
 <meta property="og:type" content="article">
@@ -46,9 +44,9 @@
 </script>
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20260917i">
 <link rel="alternate icon" href="../../favicon.ico?v=20260917i">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+
+
+
 <style>
 /* ==================================================================
    naquuuu sharing session: build your own blog with opencode
@@ -327,9 +325,10 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
 }
 </style>
 <link rel="stylesheet" href="mobile.css?v=20261021agents" media="screen and (max-width:760px)">
-<link rel="stylesheet" href="../../assets/css/palette.css?v=20261103xyz">
-</head>
+
+<link rel="stylesheet" href="../../assets/issue/deck.css?v=14da723c"></head>
 <body>
+<a class="home-tab" href="../../blog/">naquuuu</a>
 <div class="viewport" id="vp">
 <div class="stage" id="stage">
 
@@ -339,17 +338,17 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
 <section class="slide s1" id="s1" data-title="build your own blog with opencode">
   <div class="body mid">
     <div class="s1-rule rise" style="--d:.05;--t:.5"></div>
-    <p class="kicker rise" style="--d:.1;--t:.6">sharing session / jakarta / 2026</p>
-    <h1 class="cover-h rise" style="--d:.2;--t:.9;margin-top:14px">build your own blog.<br><em>with opencode.</em></h1>
-    <p class="sub rise" style="--d:.4">a 19 slide workshop: a free site at yourname.github.io, a small agent workspace, and one prompt for your own version.</p>
+    <p class="kicker rise" style="--d:.1;--t:.6">Sharing session / Jakarta / 2026</p>
+    <h1 class="cover-h rise" style="--d:.2;--t:.9;margin-top:14px">Build your own blog.<br><em>With OpenCode.</em></h1>
+    <p class="sub rise" style="--d:.4">A 19 slide workshop: a free site at yourname.github.io, a small agent workspace, and one prompt for your own version.</p>
     <div class="cover-meta fade" style="--d:.7">
-      <span>krishna (naquuuu)</span><i>/</i><span>for the team</span><i>/</i><span>19 slides</span>
+      <span>Krishna (naquuuu)</span><i>/</i><span>For the team</span><i>/</i><span>19 slides</span>
     </div>
-    <aside class="ai-note fade" role="note" style="--d:.9"><span class="ai-note-label">ai note</span>this post was written by ai and might be wrong. check anything important and double check it with the blog owner before you rely on it.</aside>
+    <aside class="ai-note fade" role="note" style="--d:.9"><span class="ai-note-label">AI note</span>this post was written by AI and might be wrong. Check anything important and double check it with the blog owner before you rely on it.</aside>
   </div>
   <aside class="notes" lang="id">
     <p>Sesi ini tidak tentang membangun blog yang rumit. Tujuannya satu: setiap orang di ruangan ini bisa pulang dengan situs sendiri di yourname.github.io, tanpa server dan tanpa biaya hosting.</p>
-    <p>Yang kita pakai hanya tiga hal: repo publik, folder lokal, dan aplikasi opencode. Semua yang lain di workspace saya sifatnya opsional untuk sesi ini.</p>
+    <p>Yang kita pakai hanya tiga hal: repo publik, folder lokal, dan aplikasi OpenCode. Semua yang lain di workspace saya sifatnya opsional untuk sesi ini.</p>
     <p><em>Mulai dengan janji yang kecil. Jangan buka daftar fitur di menit pertama.</em></p>
   </aside>
 </section>
@@ -358,18 +357,18 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      01 agenda
      ================================================================ -->
 <section class="slide" id="s2" data-title="one hour, five moves">
-  <div class="top"><span class="lbl"><span class="num">(01)</span>how this works</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(01)</span>How this works</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body">
-    <h2 class="t rise">one hour, five <em>moves</em>.</h2>
-    <p class="sub rise" style="--d:.1">laptops open from minute one. we build at every step, and stop at the same two checkpoints.</p>
+    <h2 class="t rise">One hour, five <em>moves</em>.</h2>
+    <p class="sub rise" style="--d:.1">Laptops open from minute one. We build at every step, and stop at the same two checkpoints.</p>
     <ul class="ag rise" style="--d:.2;margin-top:6px">
-      <li><b>00-10</b><span class="a-w"><span class="a-h">setup</span><span class="a-p">install the app, and put your material in one place.</span></span></li>
-      <li><b>10-25</b><span class="a-w"><span class="a-h">key, repo, folder</span><span class="a-p">connect a model, make the folder, read my sample.</span></span></li>
-      <li><b>25-40</b><span class="a-w"><span class="a-h">make it yours</span><span class="a-p">fill the prompt, then build the first page.</span></span></li>
-      <li><b>40-50</b><span class="a-w"><span class="a-h">gates and publish</span><span class="a-p">run the checks, push, point pages at main.</span></span></li>
-      <li><b>50-60</b><span class="a-w"><span class="a-h">prove it and swap</span><span class="a-p">open your url on another phone, trade one fix.</span></span></li>
+      <li><b>00-10</b><span class="a-w"><span class="a-h">Setup</span><span class="a-p">Install the app, and put your material in one place.</span></span></li>
+      <li><b>10-25</b><span class="a-w"><span class="a-h">Key, repo, folder</span><span class="a-p">Connect a model, make the folder, read my sample.</span></span></li>
+      <li><b>25-40</b><span class="a-w"><span class="a-h">Make it yours</span><span class="a-p">Fill the prompt, then build the first page.</span></span></li>
+      <li><b>40-50</b><span class="a-w"><span class="a-h">Gates and publish</span><span class="a-p">Run the checks, push, point pages at main.</span></span></li>
+      <li><b>50-60</b><span class="a-w"><span class="a-h">Prove it and swap</span><span class="a-p">Open your URL on another phone, trade one fix.</span></span></li>
     </ul>
-    <p class="foot-note rise" style="--d:.4">if you fall behind, keep going: the checklist holds your place, and i will wait at the checkpoint.</p>
+    <p class="foot-note rise" style="--d:.4">If you fall behind, keep going: the checklist holds your place, and I will wait at the checkpoint.</p>
   </div>
   <aside class="notes" lang="id">
     <p>Sesi ini punya lima blok waktu. Laptop dibuka sejak menit pertama, karena semua orang akan mengerjakan langkah yang sama sambil kita bahas.</p>
@@ -382,32 +381,32 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      02 the promise
      ================================================================ -->
 <section class="slide" id="s2b" data-title="one afternoon, one site that is yours">
-  <div class="top"><span class="lbl"><span class="num">(02)</span>the promise</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(02)</span>The promise</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body">
-    <h2 class="t rise">one afternoon. one site that is <em>yours</em>.</h2>
-    <p class="sub rise" style="--d:.15">you do not need a server, a database, or a build pipeline. you need a repo, a folder, and something that can type.</p>
+    <h2 class="t rise">One afternoon. One site that is <em>yours</em>.</h2>
+    <p class="sub rise" style="--d:.15">You do not need a server, a database, or a build pipeline. You need a repo, a folder, and something that can type.</p>
     <div class="grid3" style="margin-top:8px">
       <div class="card rise" style="--d:.3">
-        <span class="card-num">01 / host</span>
-        <h3 class="card-h">free hosting</h3>
-        <p class="card-p">a public repo named yourname.github.io. github pages serves it at that address, with no extra service to pay for.</p>
+        <span class="card-num">01 / Host</span>
+        <h3 class="card-h">Free hosting</h3>
+        <p class="card-p">A public repo named yourname.github.io. GitHub Pages serves it at that address, with no extra service to pay for.</p>
       </div>
       <div class="card rise" style="--d:.4">
-        <span class="card-num">02 / files</span>
-        <h3 class="card-h">plain pages</h3>
-        <p class="card-p">html and css you can read. no hidden build step between the file you write and the page a reader opens.</p>
+        <span class="card-num">02 / Files</span>
+        <h3 class="card-h">Plain pages</h3>
+        <p class="card-p">HTML and CSS you can read. No hidden build step between the file you write and the page a reader opens.</p>
       </div>
       <div class="card rise" style="--d:.5">
-        <span class="card-num">03 / name</span>
-        <h3 class="card-h">your name on it</h3>
-        <p class="card-p">your commits, your words, your taste. a custom domain later is one small file and a dns record.</p>
+        <span class="card-num">03 / Name</span>
+        <h3 class="card-h">Your name on it</h3>
+        <p class="card-p">Your commits, your words, your taste. A custom domain later is one small file and a DNS record.</p>
       </div>
     </div>
-    <p class="foot-note rise" style="--d:.75">the only bill is the model you connect.</p>
+    <p class="foot-note rise" style="--d:.75">The only bill is the model you connect.</p>
   </div>
   <aside class="notes" lang="id">
-    <p>github pages gratis untuk repo publik. Kalau reponya privat, pages butuh paket berbayar, jadi untuk latihan ini reponya dibuat publik sejak awal.</p>
-    <p>Situsnya hanya html dan css. Tidak ada database, tidak ada server yang harus dijaga menyala, dan tidak ada tagihan bulanan untuk halaman yang jarang dibuka.</p>
+    <p>GitHub Pages gratis untuk repo publik. Kalau reponya privat, pages butuh paket berbayar, jadi untuk latihan ini reponya dibuat publik sejak awal.</p>
+    <p>Situsnya hanya HTML dan CSS. Tidak ada database, tidak ada server yang harus dijaga menyala, dan tidak ada tagihan bulanan untuk halaman yang jarang dibuka.</p>
     <p><em>Tekankan bahwa ini situs milik mereka, bukan akun di platform orang lain.</em></p>
   </aside>
 </section>
@@ -416,29 +415,29 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      03 bring the raw material
      ================================================================ -->
 <section class="slide" id="s-material" data-title="bring the raw material">
-  <div class="top"><span class="lbl"><span class="num">(03)</span>before you start</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(03)</span>Before you start</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body">
-    <h2 class="t rise">bring the <em>raw material</em>.</h2>
-    <p class="sub rise" style="--d:.1">the agent can write code. it cannot invent your life. gather these before we start.</p>
+    <h2 class="t rise">Bring the <em>raw material</em>.</h2>
+    <p class="sub rise" style="--d:.1">The agent can write code. It cannot invent your life. Gather these before we start.</p>
     <div class="grid3 rise" style="--d:.2;margin-top:4px">
       <div class="card">
-        <span class="card-num">01 / about</span>
-        <h3 class="card-h">who you are</h3>
-        <p class="card-p">name, role, city, one line about what you do. a cv or a linkedin link is enough.</p>
+        <span class="card-num">01 / About</span>
+        <h3 class="card-h">Who you are</h3>
+        <p class="card-p">Name, role, city, one line about what you do. A cv or a LinkedIn link is enough.</p>
       </div>
       <div class="card">
-        <span class="card-num">02 / proof</span>
-        <h3 class="card-h">what you made</h3>
-        <p class="card-p">two or three projects with your role and one outcome each. a cv or portfolio link helps, but stories work too.</p>
+        <span class="card-num">02 / Proof</span>
+        <h3 class="card-h">What you made</h3>
+        <p class="card-p">Two or three projects with your role and one outcome each. A cv or portfolio link helps, but stories work too.</p>
       </div>
       <div class="card">
-        <span class="card-num">03 / words + looks</span>
-        <h3 class="card-h">how you sound</h3>
-        <p class="card-p">two things you wrote, two photos you own, two colours and two sites you like.</p>
+        <span class="card-num">03 / Words + looks</span>
+        <h3 class="card-h">How you sound</h3>
+        <p class="card-p">Two things you wrote, two photos you own, two colours and two sites you like.</p>
       </div>
     </div>
-    <p class="do rise" style="--d:.4"><b>do now / 5 min</b><span>put what you have in one folder. write down what is missing.</span></p>
-    <p class="foot-note rise" style="--d:.5">missing something? say so. the agent can draft around a gap, but it cannot verify it.</p>
+    <p class="do rise" style="--d:.4"><b>Do now / 5 min</b><span>Put what you have in one folder. Write down what is missing.</span></p>
+    <p class="foot-note rise" style="--d:.5">Missing something? Say so. The agent can draft around a gap, but it cannot verify it.</p>
   </div>
   <aside class="notes" lang="id">
     <p>Bagian ini sering dilewati, lalu hasilnya terasa kosong. Agent bisa menulis kode, tapi tidak tahu nama, peran, proyek, atau warna yang mereka suka.</p>
@@ -452,29 +451,29 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      04 the stack
      ================================================================ -->
 <section class="slide" id="s3" data-title="three pieces, in this order">
-  <div class="top"><span class="lbl"><span class="num">(04)</span>the stack</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(04)</span>The stack</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body">
-    <h2 class="t rise">three pieces, in this order.</h2>
-    <p class="sub rise" style="--d:.15">each one has one job. when something breaks, you know which piece to open.</p>
+    <h2 class="t rise">Three pieces, in this order.</h2>
+    <p class="sub rise" style="--d:.15">Each one has one job. When something breaks, you know which piece to open.</p>
     <div class="rows" style="margin-top:6px">
       <div class="row rise" style="--d:.25">
         <span class="row-num">01</span>
-        <span class="row-h">the repo</span>
-        <p class="row-p">a public folder on github. this is the published site, and the history of every change you make to it.</p>
+        <span class="row-h">The repo</span>
+        <p class="row-p">A public folder on GitHub. This is the published site, and the history of every change you make to it.</p>
       </div>
       <div class="row rise" style="--d:.35">
         <span class="row-num">02</span>
-        <span class="row-h">the local folder</span>
-        <p class="row-p">where the files live on your machine, and where the agent reads and writes. versioned with git, so nothing is lost.</p>
+        <span class="row-h">The local folder</span>
+        <p class="row-p">Where the files live on your machine, and where the agent reads and writes. Versioned with git, so nothing is lost.</p>
       </div>
       <div class="row rise" style="--d:.45">
         <span class="row-num">03</span>
-        <span class="row-h">opencode desktop</span>
-        <p class="row-p">the app that opens the folder, reads your rules, and runs the agents you define there.</p>
+        <span class="row-h">OpenCode desktop</span>
+        <p class="row-p">The app that opens the folder, reads your rules, and runs the agents you define there.</p>
       </div>
     </div>
-    <p class="flowline rise" style="--d:.6">repo <b>&rarr;</b> folder <b>&rarr;</b> app <b>&rarr;</b> page</p>
-    <p class="foot-note rise" style="--d:.7">everything else i run, a chat bot, a relay, a server, a domain, is optional. this session stops at the published page.</p>
+    <p class="flowline rise" style="--d:.6">Repo <b>→</b> folder <b>→</b> app <b>→</b> page</p>
+    <p class="foot-note rise" style="--d:.7">Everything else I run, a chat bot, a relay, a server, a domain, is optional. This session stops at the published page.</p>
   </div>
   <aside class="notes" lang="id">
     <p>Urutannya sengaja sederhana. Repo adalah tempat hasil akhir. Folder adalah tempat kerja. Aplikasi adalah yang membaca folder itu.</p>
@@ -487,37 +486,37 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      03 step 01 install the desktop app
      ================================================================ -->
 <section class="slide" id="s4" data-title="step 01, install opencode desktop">
-  <div class="top"><span class="lbl"><span class="num">(05)</span>step 01 / install</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(05)</span>Step 01 / install</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body">
-    <h2 class="t rise">start with the <em>desktop app</em>.</h2>
-    <p class="sub rise" style="--d:.15">the app is in beta and updates itself. it holds the editor, the file tree, and the agent in one window, so there is no terminal to learn first.</p>
+    <h2 class="t rise">Start with the <em>desktop app</em>.</h2>
+    <p class="sub rise" style="--d:.15">The app is in beta and updates itself. It holds the editor, the file tree, and the agent in one window, so there is no terminal to learn first.</p>
     <div class="cmd rise" style="--d:.3">
-      <div class="cmd-label"><span>install</span><span>pick one line</span></div>
+      <div class="cmd-label"><span>Install</span><span>Pick one line</span></div>
       <div class="cmd-body">
-        <div class="cmd-line"><span class="cmd-key">windows</span><span class="cmd-text">winget install --id Anomaly.OpenCode.Desktop -e</span></div>
-        <div class="cmd-line"><span class="cmd-key">macos</span><span class="cmd-text">brew install --cask opencode-desktop</span></div>
-        <div class="cmd-line"><span class="cmd-key">no package</span><span class="cmd-text">opencode.ai/download</span></div>
+        <div class="cmd-line"><span class="cmd-key">Windows</span><span class="cmd-text">Winget install --id Anomaly.OpenCode.Desktop -e</span></div>
+        <div class="cmd-line"><span class="cmd-key">Macos</span><span class="cmd-text">Brew install --cask OpenCode-desktop</span></div>
+        <div class="cmd-line"><span class="cmd-key">No package</span><span class="cmd-text">Opencode.ai/download</span></div>
       </div>
     </div>
     <div class="two">
       <div class="card rise" style="--d:.45">
-        <p class="list-h">what you are installing</p>
+        <p class="list-h">What you are installing</p>
         <ul class="list">
-          <li>the app: a window, an editor, and a file tree</li>
-          <li>the agent: a model you rent by the token</li>
-          <li>your project: plain files in a folder you choose</li>
+          <li>The app: a window, an editor, and a file tree</li>
+          <li>The agent: a model you rent by the token</li>
+          <li>Your project: plain files in a folder you choose</li>
         </ul>
       </div>
       <div class="card rise" style="--d:.55">
-        <p class="list-h">do now / 10 min</p>
-        <p class="card-p">install the app. we connect the key and open the folder next.</p>
+        <p class="list-h">Do now / 10 min</p>
+        <p class="card-p">Install the app. We connect the key and open the folder next.</p>
       </div>
     </div>
   </div>
   <aside class="notes" lang="id">
     <p>Install lewat winget di windows, brew di macos, atau unduh langsung dari opencode.ai/download. Aplikasi ini masih beta, tapi sudah cukup stabil untuk dipakai harian dan update sendiri.</p>
-    <p>Setelah terbuka, sambungkan satu model. api key ditagih per token, jadi mulai dari model kecil dan naikkan hanya kalau tugasnya butuh. Simpan key di pengaturan aplikasi, jangan pernah di dalam folder repo.</p>
-    <p><em>Kalau ada yang bertanya soal cli, jawab singkat: mesinnya sama, tapi sesi ini memakai aplikasi supaya satu instalasi selesai.</em></p>
+    <p>Setelah terbuka, sambungkan satu model. API key ditagih per token, jadi mulai dari model kecil dan naikkan hanya kalau tugasnya butuh. Simpan key di pengaturan aplikasi, jangan pernah di dalam folder repo.</p>
+    <p><em>Kalau ada yang bertanya soal CLI, jawab singkat: mesinnya sama, tapi sesi ini memakai aplikasi supaya satu instalasi selesai.</em></p>
   </aside>
 </section>
 
@@ -525,33 +524,33 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      06 setup the key
      ================================================================ -->
 <section class="slide" id="s-key" data-title="the key, in plain words">
-  <div class="top"><span class="lbl"><span class="num">(06)</span>setup / key</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(06)</span>Setup / key</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body tight">
-    <h2 class="t rise">the key, in <em>plain words</em>.</h2>
-    <p class="sub rise" style="--d:.1">a long password that lets the app use a model, billed to whoever owns it. you need it once, before the first message.</p>
+    <h2 class="t rise">The key, in <em>plain words</em>.</h2>
+    <p class="sub rise" style="--d:.1">A long password that lets the app use a model, billed to whoever owns it. You need it once, before the first message.</p>
     <div class="two rise" style="--d:.2;margin-top:4px">
       <div class="card">
-        <p class="list-h">what it is</p>
-        <p class="card-p">a secret string from a model provider. it is not your github password, and it usually costs money.</p>
+        <p class="list-h">What it is</p>
+        <p class="card-p">A secret string from a model provider. It is not your GitHub password, and it usually costs money.</p>
       </div>
       <div class="card">
-        <p class="list-h">where to get it</p>
-        <p class="card-p">opencode go, anthropic, openai, or openrouter. use the one you or your team already pays for.</p>
+        <p class="list-h">Where to get it</p>
+        <p class="card-p">OpenCode go, anthropic, OpenAI, or openrouter. Use the one you or your team already pays for.</p>
       </div>
       <div class="card">
-        <p class="list-h">when to paste it</p>
-        <p class="card-p">after install, open settings and connect a provider. the app asks when it needs one. in a terminal it is /connect.</p>
+        <p class="list-h">When to paste it</p>
+        <p class="card-p">After install, open settings and connect a provider. The app asks when it needs one. In a terminal it is /connect.</p>
       </div>
       <div class="card">
-        <p class="list-h">keep it safe</p>
-        <p class="card-p">never in the repo, a screenshot, or a prompt. if it leaks, revoke it and make a new one.</p>
+        <p class="list-h">Keep it safe</p>
+        <p class="card-p">Never in the repo, a screenshot, or a prompt. If it leaks, revoke it and make a new one.</p>
       </div>
     </div>
-    <p class="do rise" style="--d:.4"><b>do now / 5 min</b><span>paste your key and connect a provider. we pick the model next. no key yet? share a seat, never a key.</span></p>
-    <p class="foot-note rise" style="--d:.5">the app may ask permission before it runs a command or edits a file. read the line before you press allow.</p>
+    <p class="do rise" style="--d:.4"><b>Do now / 5 min</b><span>Paste your key and connect a provider. We pick the model next. No key yet? Share a seat, never a key.</span></p>
+    <p class="foot-note rise" style="--d:.5">The app may ask permission before it runs a command or edits a file. Read the line before you press allow.</p>
   </div>
   <aside class="notes" lang="id">
-    <p>Api key itu seperti kata sandi panjang yang membolehkan aplikasi memakai model. Tagihannya masuk ke pemilik key, jadi jangan memakai key orang lain di laptop sendiri.</p>
+    <p>API key itu seperti kata sandi panjang yang membolehkan aplikasi memakai model. Tagihannya masuk ke pemilik key, jadi jangan memakai key orang lain di laptop sendiri.</p>
     <p>Di aplikasi: settings, providers, tempel key, pilih model. Di terminal, perintahnya /connect. Kalau belum punya key, mereka bisa berbagi layar dengan teman sebelah, bukan berbagi key.</p>
     <p>Ingatkan dua hal: key tidak pernah masuk repo, dan aplikasi akan meminta izin sebelum menjalankan perintah. Biasakan membaca baris izin sebelum menekan allow.</p>
     <p><em>Kalau ada yang memakai key perusahaan, ingatkan bahwa kuota dan datanya mengikuti kebijakan perusahaan, bukan sesi ini.</em></p>
@@ -562,36 +561,36 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      07 setup the model
      ================================================================ -->
 <section class="slide" id="s-model" data-title="pick this model">
-  <div class="top"><span class="lbl"><span class="num">(07)</span>setup / model</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(07)</span>Setup / model</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body tight">
-    <h2 class="t rise">pick <em>this</em> model.</h2>
-    <p class="sub rise" style="--d:.1">one model for the room, so we hit the same bugs and can fix them together. a cheap coding model is enough for html and css.</p>
+    <h2 class="t rise">Pick <em>this</em> model.</h2>
+    <p class="sub rise" style="--d:.1">One model for the room, so we hit the same bugs and can fix them together. A cheap coding model is enough for HTML and CSS.</p>
     <div class="two rise" style="--d:.2;margin-top:4px">
       <div class="card">
-        <p class="list-h">paid / go plan</p>
-        <p class="model-id">opencode-go/deepseek-v4.1-flash</p>
-        <p class="card-p">list price $0.15 in, $0.60 out per million tokens. fast and cheap enough to iterate.</p>
+        <p class="list-h">Paid / go plan</p>
+        <p class="model-id">OpenCode-go/deepseek-v4.1-flash</p>
+        <p class="card-p">List price $0.15 in, $0.60 out per million tokens. Fast and cheap enough to iterate.</p>
       </div>
       <div class="card">
-        <p class="list-h">free / try it</p>
-        <p class="model-id">opencode/deepseek-v4.1-flash-free</p>
-        <p class="card-p">the same model at zero cost. use it if you do not have a key yet.</p>
+        <p class="list-h">Free / try it</p>
+        <p class="model-id">Opencode/deepseek-v4.1-flash-free</p>
+        <p class="card-p">The same model at zero cost. Use it if you do not have a key yet.</p>
       </div>
     </div>
     <div class="card rise" style="--d:.35">
-      <p class="list-h">why this one</p>
+      <p class="list-h">Why this one</p>
       <ul class="list">
-        <li>the work is html, css, and following a brief, not hard reasoning.</li>
-        <li>cheap enough to draft three times and throw two away.</li>
-        <li>one model for everyone means the same mistakes and the same fixes.</li>
+        <li>The work is HTML, CSS, and following a brief, not hard reasoning.</li>
+        <li>Cheap enough to draft three times and throw two away.</li>
+        <li>One model for everyone means the same mistakes and the same fixes.</li>
       </ul>
     </div>
-    <p class="foot-note rise" style="--d:.5">pick it in the model list after connecting. switch up only when you are stuck, then switch back.</p>
+    <p class="foot-note rise" style="--d:.5">Pick it in the model list after connecting. Switch up only when you are stuck, then switch back.</p>
   </div>
   <aside class="notes" lang="id">
-    <p>Model yang dipakai di sesi ini deepseek v4.1 flash. Pilih varian berbayar di opencode go, atau yang gratis kalau belum punya key. Keduanya model yang sama.</p>
+    <p>Model yang dipakai di sesi ini deepseek v4.1 flash. Pilih varian berbayar di OpenCode go, atau yang gratis kalau belum punya key. Keduanya model yang sama.</p>
     <p>Di aplikasi, pilih dari daftar model setelah provider tersambung. Di terminal, perintahnya /models. Kalau ragu, pakai yang berbayar karena lebih stabil; yang gratis cocok untuk mencoba alur.</p>
-    <p>Kenapa bukan model termahal: pekerjaan hari ini menulis html, css, dan mengikuti brief. Model yang lebih besar tidak otomatis lebih benar untuk tugas seperti ini, dan biayanya membuat orang takut mencoba ulang.</p>
+    <p>Kenapa bukan model termahal: pekerjaan hari ini menulis HTML, CSS, dan mengikuti brief. Model yang lebih besar tidak otomatis lebih benar untuk tugas seperti ini, dan biayanya membuat orang takut mencoba ulang.</p>
     <p>Harga di slide adalah list price dari katalog model. Tagihan sebenarnya mengikuti paket yang mereka pilih, jadi cek halaman paket sebelum menebak.</p>
     <p><em>Kalau ada yang macet di bug aneh, boleh naik ke model yang lebih besar sebentar, lalu turun lagi.</em></p>
   </aside>
@@ -601,36 +600,36 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      08 setup the folder
      ================================================================ -->
 <section class="slide" id="s-folder" data-title="make the folder, copy the path">
-  <div class="top"><span class="lbl"><span class="num">(08)</span>setup / folder</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(08)</span>Setup / folder</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body">
-    <h2 class="t rise">make the folder. copy the <em>path</em>.</h2>
-    <p class="sub rise" style="--d:.1">first a public repo named yourname.github.io. then one folder for it, somewhere boring and permanent.</p>
+    <h2 class="t rise">Make the folder. Copy the <em>path</em>.</h2>
+    <p class="sub rise" style="--d:.1">First a public repo named yourname.github.io. Then one folder for it, somewhere boring and permanent.</p>
     <div class="two rise" style="--d:.2;margin-top:4px">
       <div class="card">
-        <p class="list-h">windows</p>
+        <p class="list-h">Windows</p>
         <ul class="mini">
-          <li><b>01</b><span>open file explorer, go to documents.</span></li>
-          <li><b>02</b><span>new folder, name it my-blog.</span></li>
-          <li><b>03</b><span>shift + right-click the folder, then copy as path.</span></li>
+          <li><b>01</b><span>Open file explorer, go to documents.</span></li>
+          <li><b>02</b><span>New folder, name it my-blog.</span></li>
+          <li><b>03</b><span>Shift + right-click the folder, then copy as path.</span></li>
         </ul>
       </div>
       <div class="card">
-        <p class="list-h">macos</p>
+        <p class="list-h">Macos</p>
         <ul class="mini">
-          <li><b>01</b><span>open finder, go to documents.</span></li>
-          <li><b>02</b><span>new folder, name it my-blog.</span></li>
-          <li><b>03</b><span>right-click the folder, hold option, copy as pathname.</span></li>
+          <li><b>01</b><span>Open finder, go to documents.</span></li>
+          <li><b>02</b><span>New folder, name it my-blog.</span></li>
+          <li><b>03</b><span>Right-click the folder, hold option, copy as pathname.</span></li>
         </ul>
       </div>
     </div>
     <div class="cmd rise" style="--d:.35">
-      <div class="cmd-label"><span>the path looks like</span><span>paste it into the app</span></div>
+      <div class="cmd-label"><span>The path looks like</span><span>Paste it into the app</span></div>
       <div class="cmd-body">
-        <div class="cmd-line"><span class="cmd-key">windows</span><span class="cmd-text">C:\Users\you\Documents\my-blog</span></div>
-        <div class="cmd-line"><span class="cmd-key">macos</span><span class="cmd-text">/Users/you/Documents/my-blog</span></div>
+        <div class="cmd-line"><span class="cmd-key">Windows</span><span class="cmd-text">C:\Users\you\Documents\my-blog</span></div>
+        <div class="cmd-line"><span class="cmd-key">Macos</span><span class="cmd-text">/Users/you/Documents/my-blog</span></div>
       </div>
     </div>
-    <p class="do rise" style="--d:.45"><b>do now / 5 min</b><span>create the repo, make the folder, copy the path. if the app has a folder picker, just navigate to it.</span></p>
+    <p class="do rise" style="--d:.45"><b>Do now / 5 min</b><span>Create the repo, make the folder, copy the path. If the app has a folder picker, just navigate to it.</span></p>
   </div>
   <aside class="notes" lang="id">
     <p>Bagian ini kelihatan sepele, tapi paling sering bikin orang berhenti. Folder harus dibuat dulu, dan path-nya harus disalin, bukan diketik ulang.</p>
@@ -644,10 +643,10 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      06 step 02 open the folder
      ================================================================ -->
 <section class="slide" id="s5" data-title="step 02, give it a folder">
-  <div class="top"><span class="lbl"><span class="num">(09)</span>step 02 / open</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(09)</span>Step 02 / open</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body">
-    <h2 class="t rise">give it a folder, not a <em>chat window</em>.</h2>
-    <p class="sub rise" style="--d:.15">a chat forgets. a folder remembers: the rules, the personas, the scripts, and the site itself.</p>
+    <h2 class="t rise">Give it a folder, not a <em>chat window</em>.</h2>
+    <p class="sub rise" style="--d:.15">A chat forgets. A folder remembers: the rules, the personas, the scripts, and the site itself.</p>
     <div class="split" style="margin-top:6px">
       <pre class="tree rise" style="--d:.3"><b>workspace/</b>
   <i>AGENTS.md</i>        house rules
@@ -658,16 +657,16 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
   <span class="dim">relay/       not today</span>
   <span class="dim">hermes/      not today</span></pre>
       <ul class="bullets rise" style="--d:.45">
-        <li><b>01</b><span>open the workspace folder as a project, so the agent can read every file it needs.</span></li>
-        <li><b>02</b><span>opencode.jsonc names the models and the agents. AGENTS.md holds the rules you do not want to repeat.</span></li>
-        <li><b>03</b><span>start from a copy you can delete. no global install, no magic, and the project state stays in the folder.</span></li>
-        <li><b>04</b><span>open my repo as a sample, not a template. read the structure, then build your own.</span></li>
+        <li><b>01</b><span>Open the workspace folder as a project, so the agent can read every file it needs.</span></li>
+        <li><b>02</b><span>Opencode.jsonc names the models and the agents. AGENTS.md holds the rules you do not want to repeat.</span></li>
+        <li><b>03</b><span>Start from a copy you can delete. No global install, no magic, and the project state stays in the folder.</span></li>
+        <li><b>04</b><span>Open my repo as a sample, not a template. Read the structure, then build your own.</span></li>
       </ul>
     </div>
-    <p class="do rise" style="--d:.5"><b>do now / 15 min</b><span>paste the path and open your folder. read AGENTS.md and opencode.jsonc in my repo.</span></p>
+    <p class="do rise" style="--d:.5"><b>Do now / 15 min</b><span>Paste the path and open your folder. Read AGENTS.md and opencode.jsonc in my repo.</span></p>
     <div class="repos rise" style="--d:.6">
-      <a class="repo" href="https://github.com/naquuuu/naquuuu.github.io" target="_blank" rel="noopener"><span class="repo-k">sample site</span><span class="repo-u">naquuuu/naquuuu.github.io</span></a>
-      <a class="repo" href="https://github.com/naquuuu/naquuuu-personal-works" target="_blank" rel="noopener"><span class="repo-k">sample workspace</span><span class="repo-u">naquuuu/naquuuu-personal-works</span></a>
+      <a class="repo" href="https://github.com/naquuuu/naquuuu.github.io" target="_blank" rel="noopener"><span class="repo-k">Sample site</span><span class="repo-u">Naquuuu/naquuuu.github.io</span></a>
+      <a class="repo" href="https://github.com/naquuuu/naquuuu-personal-works" target="_blank" rel="noopener"><span class="repo-k">Sample workspace</span><span class="repo-u">Naquuuu/naquuuu-personal-works</span></a>
     </div>
   </div>
   <aside class="notes" lang="id">
@@ -683,23 +682,23 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      06 make it yours
      ================================================================ -->
 <section class="slide" id="s-prompt" data-title="make it yours, not a copy">
-  <div class="top"><span class="lbl"><span class="num">(10)</span>make it yours</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(10)</span>Make it yours</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body">
-    <h2 class="t rise">make it <em>yours</em>, not a copy.</h2>
-    <p class="sub rise" style="--d:.1">fill what you know and leave the rest. the agent will interview you for the gaps before it builds.</p>
+    <h2 class="t rise">Make it <em>yours</em>, not a copy.</h2>
+    <p class="sub rise" style="--d:.1">Fill what you know and leave the rest. The agent will interview you for the gaps before it builds.</p>
     <div class="prompt rise" style="--d:.22;margin-top:4px">
-      <div class="prompt-line"><b>goal</b><span>build my own simple site, not a copy.</span></div>
-      <div class="prompt-line"><b>source</b><span>github.com/naquuuu/naquuuu.github.io as reference. keep it small.</span></div>
-      <div class="prompt-line"><b>about</b><span><i class="ph">[NAME]</i>, <i class="ph">[ROLE]</i>, <i class="ph">[CITY]</i>. i write about <i class="ph">[TOPIC]</i> and <i class="ph">[TOPIC]</i>.</span></div>
-      <div class="prompt-line"><b>vision</b><span><i class="ph">[ONE SENTENCE: why this site should exist]</i></span></div>
-      <div class="prompt-line"><b>pages</b><span><i class="ph">[HOME]</i> <i class="ph">[ABOUT]</i> <i class="ph">[NOTES]</i> <i class="ph">[CONTACT]</i></span></div>
-      <div class="prompt-line"><b>features</b><span><i class="ph">[WHAT I ACTUALLY NEED]</i>, not <i class="ph">[WHAT I DO NOT NEED]</i></span></div>
-      <div class="prompt-line"><b>style</b><span><i class="ph">[THREE WORDS]</i>, <i class="ph">[2 COLOURS]</i>, <i class="ph">[TYPE FEEL]</i>, <i class="ph">[LIGHT / DARK]</i></span></div>
-      <div class="prompt-line"><b>done when</b><span>320px, links resolve, no placeholder text, no copied sentence.</span></div>
+      <div class="prompt-line"><b>Goal</b><span>Build my own simple site, not a copy.</span></div>
+      <div class="prompt-line"><b>Source</b><span>Github.com/naquuuu/naquuuu.github.io as reference. Keep it small.</span></div>
+      <div class="prompt-line"><b>About</b><span><i class="ph">[NAME]</i>, <i class="ph">[ROLE]</i>, <i class="ph">[CITY]</i>. I write about <i class="ph">[TOPIC]</i> and <i class="ph">[TOPIC]</i>.</span></div>
+      <div class="prompt-line"><b>Vision</b><span><i class="ph">[ONE SENTENCE: why this site should exist]</i></span></div>
+      <div class="prompt-line"><b>Pages</b><span><i class="ph">[HOME]</i> <i class="ph">[ABOUT]</i> <i class="ph">[NOTES]</i> <i class="ph">[CONTACT]</i></span></div>
+      <div class="prompt-line"><b>Features</b><span><i class="ph">[WHAT I ACTUALLY NEED]</i>, not <i class="ph">[WHAT I DO NOT NEED]</i></span></div>
+      <div class="prompt-line"><b>Style</b><span><i class="ph">[THREE WORDS]</i>, <i class="ph">[2 COLOURS]</i>, <i class="ph">[TYPE FEEL]</i>, <i class="ph">[LIGHT / DARK]</i></span></div>
+      <div class="prompt-line"><b>Done when</b><span>320px, links resolve, no placeholder text, no copied sentence.</span></div>
     </div>
     <div class="copy-row rise" style="--d:.45">
-      <button id="b-prompt" class="copy" type="button">copy the full prompt</button>
-      <span id="copy-note" class="copy-note" role="status" aria-live="polite">pins deepseek v4.1 flash, plus the do-not list and the stop-and-ask rule</span>
+      <button id="b-prompt" class="copy" type="button">Copy the full prompt</button>
+      <span id="copy-note" class="copy-note" role="status" aria-live="polite">Pins deepseek v4.1 flash, plus the do-not list and the stop-and-ask rule</span>
     </div>
   </div>
   <aside class="notes" lang="id">
@@ -714,50 +713,50 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      07 step 03 the roster
      ================================================================ -->
 <section class="slide" id="s6" data-title="step 03, one orchestrator and four helpers">
-  <div class="top"><span class="lbl"><span class="num">(11)</span>step 03 / roster</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(11)</span>Step 03 / roster</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body">
-    <h2 class="t rise">one orchestrator, four <em>helpers</em>.</h2>
-    <p class="sub rise" style="--d:.15">you talk to one agent. it delegates, checks, and reports back. the helpers stay out of your way.</p>
+    <h2 class="t rise">One orchestrator, four <em>helpers</em>.</h2>
+    <p class="sub rise" style="--d:.15">You talk to one agent. It delegates, checks, and reports back. The helpers stay out of your way.</p>
     <div class="roster" style="margin-top:4px">
       <ul class="roles rise" style="--d:.3">
-        <li><b>builder</b><span>writes and edits the page, the styles, and the small scripts.</span></li>
-        <li><b>scribe</b><span>drafts the copy, keeps the structure, and matches the house voice.</span></li>
-        <li><b>skeptic</b><span>argues with the draft: weak claims, missing cases, false confidence.</span></li>
-        <li><b>verifier</b><span>runs the gates and reports what actually passed.</span></li>
+        <li><b>Builder</b><span>Writes and edits the page, the styles, and the small scripts.</span></li>
+        <li><b>Scribe</b><span>Drafts the copy, keeps the structure, and matches the house voice.</span></li>
+        <li><b>Skeptic</b><span>Argues with the draft: weak claims, missing cases, false confidence.</span></li>
+        <li><b>Verifier</b><span>Runs the gates and reports what actually passed.</span></li>
       </ul>
       <figure class="fig rise" style="--d:.4">
         <svg viewBox="0 0 620 300" role="img" aria-label="the human talks to one orchestrator, which delegates to four hidden subagents: builder, scribe, skeptic and verifier">
           <defs>
-            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--arrow)"/></marker>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--arrow)"></path></marker>
           </defs>
-          <rect class="gl" x="392" y="18" width="228" height="264" rx="8" stroke-dasharray="6 5"/>
-          <rect x="0" y="112" width="96" height="60" rx="5" fill="var(--accent-crimson-dim)" stroke="var(--accent-crimson)" stroke-width="1.4"/>
-          <text class="b ink" x="48" y="138" text-anchor="middle">you</text>
-          <text x="48" y="157" text-anchor="middle" font-size="12">human</text>
-          <path class="lnk" d="M96 142 H146" marker-end="url(#ar)"/>
-          <rect class="nd" x="150" y="96" width="196" height="92" rx="5"/>
-          <text class="b ink" x="248" y="128" text-anchor="middle">orchestrator</text>
-          <text x="248" y="149" text-anchor="middle" font-size="12">plans, delegates,</text>
-          <text x="248" y="165" text-anchor="middle" font-size="12">checks the evidence</text>
-          <path class="lnk" d="M346 142 C378 142 370 40 402 40" marker-end="url(#ar)"/>
-          <path class="lnk" d="M346 142 C378 142 370 94 402 94" marker-end="url(#ar)"/>
-          <path class="lnk" d="M346 142 C378 142 370 196 402 196" marker-end="url(#ar)"/>
-          <path class="lnk" d="M346 142 C378 142 370 250 402 250" marker-end="url(#ar)"/>
-          <rect class="nd" x="404" y="20" width="204" height="46" rx="5"/>
-          <text class="b ink" x="418" y="40" font-size="13">builder</text><text x="418" y="56" font-size="12">writes the page</text>
-          <rect class="nd" x="404" y="74" width="204" height="46" rx="5"/>
-          <text class="b ink" x="418" y="94" font-size="13">scribe</text><text x="418" y="110" font-size="12">drafts the copy</text>
-          <rect class="nd" x="404" y="176" width="204" height="46" rx="5"/>
-          <text class="b ink" x="418" y="196" font-size="13">skeptic</text><text x="418" y="212" font-size="12">argues back</text>
-          <rect class="nd" x="404" y="230" width="204" height="46" rx="5"/>
-          <text class="b ink" x="418" y="250" font-size="13">verifier</text><text x="418" y="266" font-size="12">runs the gates</text>
+          <rect class="gl" x="392" y="18" width="228" height="264" rx="8" stroke-dasharray="6 5"></rect>
+          <rect x="0" y="112" width="96" height="60" rx="5" fill="var(--accent-crimson-dim)" stroke="var(--accent-crimson)" stroke-width="1.4"></rect>
+          <text class="b ink" x="48" y="138" text-anchor="middle">You</text>
+          <text x="48" y="157" text-anchor="middle" font-size="12">Human</text>
+          <path class="lnk" d="M96 142 H146" marker-end="url(#ar)"></path>
+          <rect class="nd" x="150" y="96" width="196" height="92" rx="5"></rect>
+          <text class="b ink" x="248" y="128" text-anchor="middle">Orchestrator</text>
+          <text x="248" y="149" text-anchor="middle" font-size="12">Plans, delegates,</text>
+          <text x="248" y="165" text-anchor="middle" font-size="12">Checks the evidence</text>
+          <path class="lnk" d="M346 142 C378 142 370 40 402 40" marker-end="url(#ar)"></path>
+          <path class="lnk" d="M346 142 C378 142 370 94 402 94" marker-end="url(#ar)"></path>
+          <path class="lnk" d="M346 142 C378 142 370 196 402 196" marker-end="url(#ar)"></path>
+          <path class="lnk" d="M346 142 C378 142 370 250 402 250" marker-end="url(#ar)"></path>
+          <rect class="nd" x="404" y="20" width="204" height="46" rx="5"></rect>
+          <text class="b ink" x="418" y="40" font-size="13">Builder</text><text x="418" y="56" font-size="12">Writes the page</text>
+          <rect class="nd" x="404" y="74" width="204" height="46" rx="5"></rect>
+          <text class="b ink" x="418" y="94" font-size="13">Scribe</text><text x="418" y="110" font-size="12">Drafts the copy</text>
+          <rect class="nd" x="404" y="176" width="204" height="46" rx="5"></rect>
+          <text class="b ink" x="418" y="196" font-size="13">Skeptic</text><text x="418" y="212" font-size="12">Argues back</text>
+          <rect class="nd" x="404" y="230" width="204" height="46" rx="5"></rect>
+          <text class="b ink" x="418" y="250" font-size="13">Verifier</text><text x="418" y="266" font-size="12">Runs the gates</text>
         </svg>
       </figure>
     </div>
     <div class="legend rise" style="--d:.6">
-      <span><i class="lg lg-flow"></i>delegation</span>
-      <span><i class="lg lg-box"></i>hidden from you</span>
-      <span>one writer per file</span>
+      <span><i class="lg lg-flow"></i>Delegation</span>
+      <span><i class="lg lg-box"></i>Hidden from you</span>
+      <span>One writer per file</span>
     </div>
   </div>
   <aside class="notes" lang="id">
@@ -771,31 +770,31 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      06 what agents are good at
      ================================================================ -->
 <section class="slide" id="s7" data-title="they draft fast, they do not know when they are wrong">
-  <div class="top"><span class="lbl"><span class="num">(12)</span>the honest half</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(12)</span>The honest half</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body">
-    <h2 class="t rise">they draft fast. they do not know when they are <em>wrong</em>.</h2>
-    <p class="sub rise" style="--d:.1">the split is simple: let the agents do the boring half, and keep the judgment for yourself.</p>
+    <h2 class="t rise">They draft fast. They do not know when they are <em>wrong</em>.</h2>
+    <p class="sub rise" style="--d:.1">The split is simple: let the agents do the boring half, and keep the judgment for yourself.</p>
     <div class="two" style="margin-top:6px">
       <div class="card rise" style="--d:.25">
-        <p class="list-h">the agents do this</p>
+        <p class="list-h">The agents do this</p>
         <ul class="list">
-          <li>turn one brief into three draft shapes you can choose from</li>
-          <li>keep the page structure and the tokens consistent</li>
-          <li>run the gates and tell you which one failed</li>
-          <li>summarise what changed, so review takes minutes</li>
+          <li>Turn one brief into three draft shapes you can choose from</li>
+          <li>Keep the page structure and the tokens consistent</li>
+          <li>Run the gates and tell you which one failed</li>
+          <li>Summarise what changed, so review takes minutes</li>
         </ul>
       </div>
       <div class="card muted rise" style="--d:.35">
-        <p class="list-h">you still own this</p>
+        <p class="list-h">You still own this</p>
         <ul class="list">
-          <li>the thesis, and the one thing the post is actually about</li>
-          <li>which claims are true, and which ones you can defend</li>
-          <li>the taste call: shorter, warmer, less clever</li>
-          <li>the publish button, and the answer for what you shipped</li>
+          <li>The thesis, and the one thing the post is actually about</li>
+          <li>Which claims are true, and which ones you can defend</li>
+          <li>The taste call: shorter, warmer, less clever</li>
+          <li>The publish button, and the answer for what you shipped</li>
         </ul>
       </div>
     </div>
-    <p class="foot-note rise" style="--d:.5">this deck and the murphy deck were built this way. a human kept the claims, the taste, and the publish button.</p>
+    <p class="foot-note rise" style="--d:.5">This deck and the Murphy deck were built this way. A human kept the claims, the taste, and the publish button.</p>
   </div>
   <aside class="notes" lang="id">
     <p>Model cepat menulis, tapi tidak tahu kapan dirinya salah. Jadi pekerjaan yang bisa dicek mesin kita serahkan ke mesin, dan yang butuh penilaian tetap di manusia.</p>
@@ -808,21 +807,21 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      07 step 04 brief
      ================================================================ -->
 <section class="slide" id="s8" data-title="step 04, brief first, draft second">
-  <div class="top"><span class="lbl"><span class="num">(13)</span>step 04 / brief</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(13)</span>Step 04 / brief</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body">
-    <h2 class="t rise">brief first. draft <em>second</em>.</h2>
-    <p class="sub rise" style="--d:.12">four lines beat a paragraph of instructions. write them once, reuse the shape every time.</p>
+    <h2 class="t rise">Brief first. Draft <em>second</em>.</h2>
+    <p class="sub rise" style="--d:.12">Four lines beat a paragraph of instructions. Write them once, reuse the shape every time.</p>
     <div class="prompt rise" style="--d:.25">
-      <div class="prompt-line"><b>goal</b><span>one post about what i learned testing a checkout flow</span></div>
-      <div class="prompt-line"><b>context</b><span>read blog/blog/ and match the house style</span></div>
-      <div class="prompt-line"><b>done when</b><span>the page renders at 320px and every link resolves</span></div>
-      <div class="prompt-line"><b>constraints</b><span>no new dependencies, ask before pushing</span></div>
+      <div class="prompt-line"><b>Goal</b><span>One post about what I learned testing a checkout flow</span></div>
+      <div class="prompt-line"><b>Context</b><span>Read blog/blog/ and match the house style</span></div>
+      <div class="prompt-line"><b>Done when</b><span>The page renders at 320px and every link resolves</span></div>
+      <div class="prompt-line"><b>Constraints</b><span>No new dependencies, ask before pushing</span></div>
     </div>
     <div class="loop rise" style="--d:.45">
-      <span>brief</span><i>&rarr;</i><span>draft</span><i>&rarr;</i><span>review</span><i>&rarr;</i><span>gates</span><i>&rarr;</i><span>commit</span>
+      <span>Brief</span><i>→</i><span>Draft</span><i>→</i><span>Review</span><i>→</i><span>Gates</span><i>→</i><span>Commit</span>
     </div>
-    <p class="do rise" style="--d:.5"><b>do now / 15 min</b><span>write your four lines in a scratch file, then ask for one page. keep it to 6 slides.</span></p>
-    <p class="foot-note rise" style="--d:.55">one post per session. a deck you can finish beats a book you cannot.</p>
+    <p class="do rise" style="--d:.5"><b>Do now / 15 min</b><span>Write your four lines in a scratch file, then ask for one page. Keep it to 6 slides.</span></p>
+    <p class="foot-note rise" style="--d:.55">One post per session. A deck you can finish beats a book you cannot.</p>
   </div>
   <aside class="notes" lang="id">
     <p>Brief yang jelas menghemat satu jam bolak-balik. Empat baris sudah cukup: goal, context, done when, constraints.</p>
@@ -835,18 +834,18 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      08 the gates
      ================================================================ -->
 <section class="slide" id="s9" data-title="five cheap checks, every time">
-  <div class="top"><span class="lbl"><span class="num">(14)</span>the gates</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(14)</span>The gates</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body">
-    <h2 class="t rise">five cheap checks, every <em>time</em>.</h2>
-    <p class="sub rise" style="--d:.12">a script does not get tired, does not skip the boring page, and does not want to go home early.</p>
+    <h2 class="t rise">Five cheap checks, every <em>time</em>.</h2>
+    <p class="sub rise" style="--d:.12">A script does not get tired, does not skip the boring page, and does not want to go home early.</p>
     <ul class="gates" style="margin-top:4px">
-      <li class="rise" style="--d:.2"><b>01</b><span class="g-h">viewport at 320</span><span class="g-p">no sideways scroll on a small phone, the layout holds its shape.</span></li>
-      <li class="rise" style="--d:.27"><b>02</b><span class="g-h">anchors resolve</span><span class="g-p">every in-page link lands on a real id, not a 404 with extra steps.</span></li>
-      <li class="rise" style="--d:.34"><b>03</b><span class="g-h">alt text exists</span><span class="g-p">an image says what it is, for the reader who cannot see it.</span></li>
-      <li class="rise" style="--d:.41"><b>04</b><span class="g-h">sitemap is current</span><span class="g-p">every page listed, dated with the commit that changed it.</span></li>
-      <li class="rise" style="--d:.48"><b>05</b><span class="g-h">no secrets</span><span class="g-p">no keys, tokens, or phone numbers anywhere in the repo.</span></li>
+      <li class="rise" style="--d:.2"><b>01</b><span class="g-h">Viewport at 320</span><span class="g-p">No sideways scroll on a small phone, the layout holds its shape.</span></li>
+      <li class="rise" style="--d:.27"><b>02</b><span class="g-h">Anchors resolve</span><span class="g-p">Every in-page link lands on a real id, not a 404 with extra steps.</span></li>
+      <li class="rise" style="--d:.34"><b>03</b><span class="g-h">Alt text exists</span><span class="g-p">An image says what it is, for the reader who cannot see it.</span></li>
+      <li class="rise" style="--d:.41"><b>04</b><span class="g-h">Sitemap is current</span><span class="g-p">Every page listed, dated with the commit that changed it.</span></li>
+      <li class="rise" style="--d:.48"><b>05</b><span class="g-h">No secrets</span><span class="g-p">No keys, tokens, or phone numbers anywhere in the repo.</span></li>
     </ul>
-    <p class="do rise" style="--d:.6"><b>do now / 10 min</b><span>run one gate on your page and read the first failure out loud. that is the one to fix.</span></p>
+    <p class="do rise" style="--d:.6"><b>Do now / 10 min</b><span>Run one gate on your page and read the first failure out loud. That is the one to fix.</span></p>
   </div>
   <aside class="notes" lang="id">
     <p>Lima cek ini murah dan menangkap sebagian besar kesalahan yang sering lolos. Ukuran layar, anchor, alt text, sitemap, dan rahasia yang tidak sengaja masuk repo.</p>
@@ -859,32 +858,32 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      09 step 05 publish
      ================================================================ -->
 <section class="slide" id="s10" data-title="step 05, push then point pages at it">
-  <div class="top"><span class="lbl"><span class="num">(15)</span>step 05 / publish</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(15)</span>Step 05 / publish</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body">
-    <h2 class="t rise">push, then point pages at <em>the branch</em>.</h2>
-    <p class="sub rise" style="--d:.12">five lines in a terminal, three clicks in settings. after that, publishing is just another push.</p>
+    <h2 class="t rise">Push, then point pages at <em>the branch</em>.</h2>
+    <p class="sub rise" style="--d:.12">Five lines in a terminal, three clicks in settings. After that, publishing is just another push.</p>
     <div class="publish" style="margin-top:4px">
       <div class="cmd rise" style="--d:.25">
-        <div class="cmd-label"><span>first publish</span><span>in your project folder</span></div>
+        <div class="cmd-label"><span>First publish</span><span>In your project folder</span></div>
         <div class="cmd-body">
-          <div class="cmd-line"><span class="cmd-key">init</span><span class="cmd-text">git init</span></div>
-          <div class="cmd-line"><span class="cmd-key">stage</span><span class="cmd-text">git add .</span></div>
-          <div class="cmd-line"><span class="cmd-key">commit</span><span class="cmd-text">git commit -m "first post"</span></div>
-          <div class="cmd-line"><span class="cmd-key">remote</span><span class="cmd-text">git remote add origin https://github.com/<i>you</i>/<i>you</i>.github.io.git</span></div>
-          <div class="cmd-line"><span class="cmd-key">push</span><span class="cmd-text">git push -u origin main</span></div>
+          <div class="cmd-line"><span class="cmd-key">Init</span><span class="cmd-text">Git init</span></div>
+          <div class="cmd-line"><span class="cmd-key">Stage</span><span class="cmd-text">Git add .</span></div>
+          <div class="cmd-line"><span class="cmd-key">Commit</span><span class="cmd-text">Git commit -m "first post"</span></div>
+          <div class="cmd-line"><span class="cmd-key">Remote</span><span class="cmd-text">Git remote add origin HTTPS://github.com/<i>you</i>/<i>you</i>.github.io.git</span></div>
+          <div class="cmd-line"><span class="cmd-key">Push</span><span class="cmd-text">Git push -u origin main</span></div>
         </div>
       </div>
       <div class="rise" style="--d:.4">
         <ol class="steps">
-          <li><b>01</b><span>repo settings, then pages.</span></li>
-          <li><b>02</b><span>source: deploy from a branch, main, root folder.</span></li>
-          <li><b>03</b><span>wait, then open https://yourname.github.io.</span></li>
+          <li><b>01</b><span>Repo settings, then pages.</span></li>
+          <li><b>02</b><span>Source: deploy from a branch, main, root folder.</span></li>
+          <li><b>03</b><span>Wait, then open HTTPS://yourname.github.io.</span></li>
         </ol>
-        <p class="alert" style="margin-top:20px"><b>note</b>free pages needs a public repo. if a draft should not be public, it does not belong in the repo.</p>
+        <p class="alert" style="margin-top:20px"><b>Note</b>free pages needs a public repo. If a draft should not be public, it does not belong in the repo.</p>
       </div>
     </div>
-    <p class="do rise" style="--d:.55"><b>do now / 10 min</b><span>push, set pages to main, and open your url. if it 404s, wait a minute and reload.</span></p>
-    <p class="foot-note rise" style="--d:.6">first push is the slow one. every push after it is one command.</p>
+    <p class="do rise" style="--d:.55"><b>Do now / 10 min</b><span>Push, set pages to main, and open your URL. If it 404s, wait a minute and reload.</span></p>
+    <p class="foot-note rise" style="--d:.6">First push is the slow one. Every push after it is one command.</p>
   </div>
   <aside class="notes" lang="id">
     <p>Lima perintah, lalu tiga klik di settings. Setelah sekali berhasil, publish berikutnya cukup git add, commit, push.</p>
@@ -897,29 +896,29 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      11 checkpoint
      ================================================================ -->
 <section class="slide" id="s-cp" data-title="checkpoint, does it open on another phone">
-  <div class="top"><span class="lbl"><span class="num">(16)</span>checkpoint</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(16)</span>Checkpoint</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body">
-    <h2 class="t rise">checkpoint. open it on <em>another</em> phone.</h2>
-    <p class="sub rise" style="--d:.1">tick what is done. the list survives a reload, so you can close the laptop and come back.</p>
+    <h2 class="t rise">Checkpoint. Open it on <em>another</em> phone.</h2>
+    <p class="sub rise" style="--d:.1">Tick what is done. The list survives a reload, so you can close the laptop and come back.</p>
     <div class="cp" style="margin-top:6px">
       <ul class="check">
-        <li><input type="checkbox" id="c1" value="repo"><label for="c1">repo exists and is public<span class="hint">yourname.github.io, not a private repo</span></label><button class="jump" type="button" data-go="s5">go</button></li>
-        <li><input type="checkbox" id="c2" value="install"><label for="c2">app installed, one model connected<span class="hint">the key stays in settings, not in the repo</span></label><button class="jump" type="button" data-go="s4">go</button></li>
-        <li><input type="checkbox" id="c3" value="sample"><label for="c3">my repo read as a sample<span class="hint">three files: AGENTS.md, opencode.jsonc, one agent</span></label><button class="jump" type="button" data-go="s5">go</button></li>
-        <li><input type="checkbox" id="c4" value="page"><label for="c4">one page built from your own brief<span class="hint">6 slides, your words, your colours</span></label><button class="jump" type="button" data-go="s8">go</button></li>
-        <li><input type="checkbox" id="c5" value="live"><label for="c5">the url opens on another phone<span class="hint">ask a neighbour to tap it</span></label><button class="jump" type="button" data-go="s10">go</button></li>
+        <li><input type="checkbox" id="c1" value="repo"><label for="c1">Repo exists and is public<span class="hint">Yourname.github.io, not a private repo</span></label><button class="jump" type="button" data-go="s5">Go</button></li>
+        <li><input type="checkbox" id="c2" value="install"><label for="c2">App installed, one model connected<span class="hint">The key stays in settings, not in the repo</span></label><button class="jump" type="button" data-go="s4">Go</button></li>
+        <li><input type="checkbox" id="c3" value="sample"><label for="c3">My repo read as a sample<span class="hint">Three files: AGENTS.md, opencode.jsonc, one agent</span></label><button class="jump" type="button" data-go="s5">Go</button></li>
+        <li><input type="checkbox" id="c4" value="page"><label for="c4">One page built from your own brief<span class="hint">6 slides, your words, your colours</span></label><button class="jump" type="button" data-go="s8">Go</button></li>
+        <li><input type="checkbox" id="c5" value="live"><label for="c5">The URL opens on another phone<span class="hint">Ask a neighbour to tap it</span></label><button class="jump" type="button" data-go="s10">Go</button></li>
       </ul>
       <div class="cp-side">
         <div class="card">
-          <p class="list-h">your progress</p>
+          <p class="list-h">Your progress</p>
           <p class="prog-n"><span id="prog-n">0 / 5</span></p>
           <div class="prog-bar"><span class="prog-fill" id="prog-fill"></span></div>
-          <p class="foot-note" style="margin-top:12px">saved in this browser only. no account, no tracking.</p>
-          <button id="b-reset" type="button" class="reset">reset the list</button>
+          <p class="foot-note" style="margin-top:12px">Saved in this browser only. No account, no tracking.</p>
+          <button id="b-reset" type="button" class="reset">Reset the list</button>
         </div>
         <div class="card">
-          <p class="list-h">swap / 5 min</p>
-          <p class="card-p">hand your phone to a neighbour. they tap one thing that looks broken, and you fix it on the spot.</p>
+          <p class="list-h">Swap / 5 min</p>
+          <p class="card-p">Hand your phone to a neighbour. They tap one thing that looks broken, and you fix it on the spot.</p>
         </div>
       </div>
     </div>
@@ -936,22 +935,22 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      12 scope
      ================================================================ -->
 <section class="slide" id="s11" data-title="what we are not building today">
-  <div class="top"><span class="lbl"><span class="num">(17)</span>scope</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(17)</span>Scope</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body mid">
-    <h2 class="t rise">what we are <em>not</em> building today.</h2>
-    <p class="sub rise" style="--d:.12">each one is a real project. none of them is needed to publish a post.</p>
+    <h2 class="t rise">What we are <em>not</em> building today.</h2>
+    <p class="sub rise" style="--d:.12">Each one is a real project. None of them is needed to publish a post.</p>
     <div class="chips rise" style="--d:.25;margin-top:6px">
-      <span class="chip">a vps</span>
-      <span class="chip">a whatsapp bot</span>
-      <span class="chip">a chat relay</span>
-      <span class="chip">a custom domain</span>
-      <span class="chip">a cms</span>
+      <span class="chip">A VPS</span>
+      <span class="chip">A WhatsApp bot</span>
+      <span class="chip">A chat relay</span>
+      <span class="chip">A custom domain</span>
+      <span class="chip">A cms</span>
     </div>
-    <p class="scope-line rise" style="--d:.4;margin-top:10px">start with the smallest thing that <em>publishes</em>. add the rest when a real need shows up.</p>
-    <p class="foot-note rise" style="--d:.55">my workspace does run a relay and a server. that is a later chapter, not step one.</p>
+    <p class="scope-line rise" style="--d:.4;margin-top:10px">Start with the smallest thing that <em>publishes</em>. Add the rest when a real need shows up.</p>
+    <p class="foot-note rise" style="--d:.55">My workspace does run a relay and a server. That is a later chapter, not step one.</p>
   </div>
   <aside class="notes" lang="id">
-    <p>Hari ini kita tidak menyentuh vps, bot whatsapp, relay, domain custom, atau cms. Semua itu proyek sendiri dengan biaya dan risikonya sendiri.</p>
+    <p>Hari ini kita tidak menyentuh VPS, bot WhatsApp, relay, domain custom, atau cms. Semua itu proyek sendiri dengan biaya dan risikonya sendiri.</p>
     <p>Workspace saya memakai semua itu, tapi tidak satu pun dibutuhkan untuk menerbitkan satu halaman. Mulai dari yang paling kecil yang sudah bisa dilihat orang lain.</p>
     <p><em>Ini bagian yang menjaga sesi tetap selesai tepat waktu.</em></p>
   </aside>
@@ -961,22 +960,22 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
      11 your turn
      ================================================================ -->
 <section class="slide" id="s12" data-title="this week, four small moves">
-  <div class="top"><span class="lbl"><span class="num">(18)</span>your turn</span><span class="tr">[ build your own blog ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(18)</span>Your turn</span><span class="tr">[ Build your own blog ]</span></div>
   <div class="body mid">
-    <h2 class="t rise">keep the <em>habit</em>, not the template.</h2>
+    <h2 class="t rise">Keep the <em>habit</em>, not the template.</h2>
     <div class="turn" style="margin-top:8px">
       <ol class="moves">
-        <li class="rise" style="--d:.2"><b>01</b><span>publish one small post a month, not a perfect one a year.</span></li>
-        <li class="rise" style="--d:.28"><b>02</b><span>read it on a phone before you push.</span></li>
-        <li class="rise" style="--d:.36"><b>03</b><span>keep the repo public and the keys out of it.</span></li>
-        <li class="rise" style="--d:.44"><b>04</b><span>when you are stuck, send me the link, not a screenshot.</span></li>
+        <li class="rise" style="--d:.2"><b>01</b><span>Publish one small post a month, not a perfect one a year.</span></li>
+        <li class="rise" style="--d:.28"><b>02</b><span>Read it on a phone before you push.</span></li>
+        <li class="rise" style="--d:.36"><b>03</b><span>Keep the repo public and the keys out of it.</span></li>
+        <li class="rise" style="--d:.44"><b>04</b><span>When you are stuck, send me the link, not a screenshot.</span></li>
       </ol>
       <div class="rise" style="--d:.55">
-        <p class="close">q&amp;a</p>
-        <p class="close-note">questions now, or send me the repo link when it is live. i will read the first post and tell you one thing to fix.</p>
+        <p class="close">Q&amp;A</p>
+        <p class="close-note">Questions now, or send me the repo link when it is live. I will read the first post and tell you one thing to fix.</p>
       </div>
     </div>
-    <p class="foot-note rise" style="--d:.62">this deck stays at naquuuu.xyz/blog/build-your-own-blog-with-opencode/</p>
+    <p class="foot-note rise" style="--d:.62">This deck stays at naquuuu.xyz/blog/build-your-own-blog-with-opencode/</p>
   </div>
   <aside class="notes" lang="id">
     <p>Penutupnya bukan daftar tugas baru. Ini kebiasaan yang membuat blog tetap hidup setelah sesi selesai.</p>
@@ -990,15 +989,15 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
 
 <div class="hud" id="hud">
   <button type="button" id="b-prog" aria-label="workshop progress">0/5 done</button>
-  <button type="button" id="b-prev" aria-label="previous slide">prev</button>
-  <button type="button" id="b-next" aria-label="next slide">next</button>
-  <button type="button" id="b-replay" aria-label="replay this slide">r replay</button>
-  <button type="button" id="b-notes" aria-label="toggle notes">n notes</button>
-  <button type="button" id="b-theme" aria-label="toggle theme">t theme</button>
-  <button type="button" id="b-full" aria-label="toggle fullscreen">f full</button>
-  <a class="deck-back-link" href="../" aria-label="back to notes archive">notes</a>
+  <button type="button" id="b-prev" aria-label="previous slide">Prev</button>
+  <button type="button" id="b-next" aria-label="next slide">Next</button>
+  <button type="button" id="b-replay" aria-label="replay this slide">R replay</button>
+  <button type="button" id="b-notes" aria-label="toggle notes">N notes</button>
+  <button type="button" id="b-theme" aria-label="toggle theme">T theme</button>
+  <button type="button" id="b-full" aria-label="toggle fullscreen">F full</button>
+  <a class="deck-back-link" href="../" aria-label="back to notes archive">Notes</a>
 </div>
-<div class="notespanel" id="np"><header>[ catatan pembicara ]</header><div class="nb" id="nb"></div></div>
+<div class="notespanel" id="np"><header>[ Catatan pembicara ]</header><div class="nb" id="nb"></div></div>
 
 <script>
 (function(){
@@ -1222,7 +1221,9 @@ svg .gl{fill:none;stroke:var(--border-subtle);stroke-width:1}
   fit();
 })();
 </script>
-<script src="../../assets/js/palette.js?v=20261103xyz"></script>
+
 <script src="mobile.js?v=20261021agents"></script>
-</body>
-</html>
+
+
+<script data-goatcounter="https://naquuuu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>

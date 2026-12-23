@@ -160,8 +160,9 @@ def main() -> int:
         for tag in audio_tags:
             if "autoplay" in tag:
                 d4.append("audio tag has autoplay attribute")
-            if 'preload="metadata"' not in tag:
-                d4.append("audio tag missing preload=metadata")
+            # "none" downloads even less than "metadata" (2026-12-23 redesign)
+            if not re.search(r'preload="(?:metadata|none)"', tag):
+                d4.append("audio tag missing preload=metadata or none")
             if re.search(r"\bloop\b", tag):
                 d4.append("audio tag uses loop attribute (must use ended-loop)")
     js = JS_PATH.read_text(encoding="utf-8", errors="replace") if JS_PATH.exists() else ""

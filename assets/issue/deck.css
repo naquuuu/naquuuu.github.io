@@ -1,0 +1,24 @@
+/* slide decks, in the magazine's paper and type. loaded last; it only changes the tokens and the frame around the slide */
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format('woff2');font-weight:500 700;font-display:swap}
+@font-face{font-family:'Zen Kaku Gothic New';src:url(fonts/zen-500.woff2) format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:'Zen Kaku Gothic New';src:url(fonts/zen-700.woff2) format('woff2');font-weight:600 700;font-display:swap}
+:root,html[data-theme]{color-scheme:light;
+ --bg-primary:#ece8dc;--bg-surface:#e2ddcd;--bg-surface-elevated:#d9d3c1;--bg-card:#f6f3ea;--border-subtle:#c9c5b8;--border-active:#8f97a8;
+ --text-primary:#14234a;--text-secondary:#33446e;--accent-crimson:#c01a24;--accent-crimson-dim:rgba(211,32,42,.12);--wash-a:transparent;--wash-b:transparent;--wash-c:rgba(211,32,42,.14);--glow:rgba(211,32,42,.3);
+ --paper:#f6f3ea;--node:#fffdf7;--line:#8f97a8;--arrow:#33446e;--ink:#14234a;--n-weak:#8f97a8;--n-strong:#33446e;--shadow-card:none;--shadow-lift:none;--r-sm:0px;--r-md:0px;
+ --f-head:Archivo,'Helvetica Neue',Arial,sans-serif;--f-body:'Zen Kaku Gothic New','Segoe UI',sans-serif;--f-mono:Archivo,'Helvetica Neue',Arial,sans-serif}
+html,body,.viewport{background:#2b4a86 url(cut/denim.webp) 0 0/256px!important}
+.stage{border:0!important;box-shadow:0 26px 50px -10px rgba(6,14,38,.7)}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(40,34,14,.22),transparent 6%)}
+.slide :is(h1,h2,.t,.s1-h){letter-spacing:-.035em!important}
+/* the first slide is a cover */
+.slide.s1{background:#d3202a!important;--text-primary:#ece8dc;--text-secondary:#ece8dc;--accent-crimson:#ece8dc;--border-subtle:rgba(236,232,220,.45);--bg-card:transparent;--accent-crimson-dim:transparent}
+.slide.s1 :is(.s1-h,h1){font-size:74px!important;line-height:.98!important}.slide.s1 .ai-note{border-color:currentColor}
+.slide :is(pre,code,kbd,.code,.mono){font-family:Consolas,ui-monospace,monospace!important}
+.hud{opacity:1!important;top:6px!important}.hud button{background:#14234a!important;color:#ece8dc!important;border:0!important;border-radius:0!important;font-size:13px!important;padding:7px 10px!important}.hud button:is(:hover,:focus-visible){background:#ffd23f!important;color:#14234a!important}
+.hud [data-act="theme"],.hud #bTheme,.m-menu [data-act="theme"]{display:none!important}
+.home-tab{position:fixed;left:0;top:0;z-index:25;display:flex;align-items:center;min-height:36px;padding:0 14px;background:#14234a;color:#ece8dc;font:700 16px/1 Archivo,Arial,sans-serif;letter-spacing:-.03em;text-decoration:none}.home-tab:is(:hover,:focus-visible){background:#ffd23f;color:#14234a}
+@media screen and (max-width:760px){.home-tab{min-height:44px}}
+.slide.s1 :is(.s1-h,h1){color:var(--text-primary)!important}.slide.s1 .foot{background:transparent}
+.hud a{background:#14234a!important;color:#ece8dc!important;border:0!important;font:600 13px/1 Archivo,Arial,sans-serif!important;padding:7px 10px!important;border-radius:0!important}.hud a:is(:hover,:focus-visible){background:#ffd23f!important;color:#14234a!important}
+.hud #b-theme{display:none!important}

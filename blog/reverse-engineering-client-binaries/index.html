@@ -1,19 +1,17 @@
-<!doctype html>
-<html lang="en" data-theme="light">
-<head>
+<!DOCTYPE html><html lang="en" data-theme="light"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>reverse-engineering client binaries | naquuuu</title>
+<title>Reverse-engineering client binaries | naquuuu</title>
 <meta name="description" content="a 9-slide deck on extracting icons, colors and type from production Android APKs to reduce design drift and prototype on real phones.">
-<meta property="og:image" content="https://naquuuu.xyz/assets/img/naquuuu-og-card.png">
+<meta property="og:image" content="https://naquuuu.xyz/assets/img/naquuuu-issue-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="naquuuu share card: a studio portrait on warm paper with the naquuuu wordmark and the line matter + code.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="reverse-engineering client binaries">
 <meta name="twitter:description" content="a 9-slide deck on extracting icons, colors and type from production android apks to reduce design drift and prototype on real phones.">
-<meta name="twitter:image" content="https://naquuuu.xyz/assets/img/naquuuu-og-card.png">
+<meta name="twitter:image" content="https://naquuuu.xyz/assets/img/naquuuu-issue-card.jpg">
 <meta name="theme-color" content="#fbfbfa">
 <link rel="canonical" href="https://naquuuu.xyz/blog/reverse-engineering-client-binaries/">
 <meta property="og:type" content="article">
@@ -46,9 +44,9 @@
 </script>
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20260917i">
 <link rel="alternate icon" href="../../favicon.ico?v=20260917i">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+
 <style>
 /* ==================================================================
    naquuuu systems notebook: reverse-engineering client binaries
@@ -318,173 +316,174 @@ html[data-theme="dark"] .bp-body svg [fill="#a63822"]{fill:#d99b82!important}
 #s6 .card-t,#s6 .card li{font-size:19px}
 </style>
 <link rel="stylesheet" href="mobile.css?v=20261014search" media="screen and (max-width:760px)">
-<link rel="stylesheet" href="../../assets/css/palette.css?v=20261103xyz">
-</head>
+
+<link rel="stylesheet" href="../../assets/issue/deck.css?v=14da723c"></head>
 <body>
-<header class="essay-header"><aside class="ai-note" role="note"><span class="ai-note-label">ai note</span>this post was written by ai and might be wrong. check anything important and double check it with the blog owner before you rely on it.</aside></header>
+<a class="home-tab" href="../../blog/">naquuuu</a>
+<header class="essay-header"><aside class="ai-note" role="note"><span class="ai-note-label">AI note</span>this post was written by AI and might be wrong. Check anything important and double check it with the blog owner before you rely on it.</aside></header>
 <div class="viewport" id="vp">
 <div class="stage" id="stage">
 <section class="slide s1" id="s1" data-title="reverse-engineering client binaries">
-  <div class="top"><span class="lbl">systems notebook</span><span class="tr">[ reverse engineering ]</span></div>
+  <div class="top"><span class="lbl">Systems notebook</span><span class="tr">[ Reverse engineering ]</span></div>
   <div class="body mid">
-    <p class="s1-kick rise">september 2026 · design systems</p>
-    <h1 class="s1-h rise" style="--d:.15">reverse-engineering client binaries:<br><em>ground-truth design tokens from mobile apks.</em></h1>
-    <p class="sub s1-sub rise" style="--d:.45">design files drift from what actually runs in production. the shipped android app does not.</p>
-    <p class="s1-by rise" style="--d:.7">krishna · product manager</p>
-    <p class="s1-disc rise" style="--d:.9"><b>[ ai note ]</b> this deck was written by ai and might be wrong. check anything important and double check it with the blog owner before you rely on it.</p>
+    <p class="s1-kick rise">September 2026 · design systems</p>
+    <h1 class="s1-h rise" style="--d:.15">Reverse-engineering client binaries:<br><em>ground-truth design tokens from mobile APKs.</em></h1>
+    <p class="sub s1-sub rise" style="--d:.45">Design files drift from what actually runs in production. The shipped Android app does not.</p>
+    <p class="s1-by rise" style="--d:.7">Krishna · product manager</p>
+    <p class="s1-disc rise" style="--d:.9"><b>[ AI note ]</b> this deck was written by AI and might be wrong. Check anything important and double check it with the blog owner before you rely on it.</p>
   </div>
-  <aside class="notes"><p>in large mobile apps, the design file and the shipped app drift apart. this deck shows how we inspected production android apks to recover the icons, colors and type the live app actually uses, and turned them into prototypes people can test on their own phones.</p></aside>
+  <aside class="notes"><p>In large mobile apps, the design file and the shipped app drift apart. This deck shows how we inspected production Android APKs to recover the icons, colors and type the live app actually uses, and turned them into prototypes people can test on their own phones.</p></aside>
 </section>
 
 <section class="slide" id="s2" data-title="the core thesis">
-  <div class="top"><span class="lbl"><span class="num">(01)</span>the thesis</span><span class="tr">[ reverse engineering ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(01)</span>The thesis</span><span class="tr">[ Reverse engineering ]</span></div>
   <div class="body">
-    <h2 class="t rise">the design file drifts. <em>the shipped app does not.</em></h2>
+    <h2 class="t rise">The design file drifts. <em>The shipped app does not.</em></h2>
     <div class="row mid" style="--cols:1fr 380px">
-      <p class="txt rise" style="--d:.2">in large mobile apps, figma files often drift from what runs in production: outdated color variables, missing edge cases, hardcoded native elements. we inspected production android apks to extract the vector icons, colors and typography the live app actually uses, then built interactive prototypes on that foundation that stakeholders test directly on their phones.</p>
+      <p class="txt rise" style="--d:.2">In large mobile apps, Figma files often drift from what runs in production: outdated color variables, missing edge cases, hardcoded native elements. We inspected production Android APKs to extract the vector icons, colors and typography the live app actually uses, then built interactive prototypes on that foundation that stakeholders test directly on their phones.</p>
       <div class="card hot rise" style="--d:.45">
-        <p class="card-k">source of truth</p>
-        <p class="card-h">the compiled binary running in production.</p>
-        <p class="card-t">not the 200-page design file waiting to be tidied up.</p>
+        <p class="card-k">Source of truth</p>
+        <p class="card-h">The compiled binary running in production.</p>
+        <p class="card-t">Not the 200-page design file waiting to be tidied up.</p>
       </div>
     </div>
   </div>
-  <aside class="notes"><p>the thesis in thirty seconds. outdated color variables, missing edge cases and hardcoded native elements slow teams down during development.</p><p>instead of trusting the design file, we inspected the production apk and pulled out the real assets. that gave us an accurate design foundation to build and share interactive mobile prototypes.</p></aside>
+  <aside class="notes"><p>The thesis in thirty seconds. Outdated color variables, missing edge cases and hardcoded native elements slow teams down during development.</p><p>Instead of trusting the design file, we inspected the production APK and pulled out the real assets. That gave us an accurate design foundation to build and share interactive mobile prototypes.</p></aside>
 </section>
 
 <section class="slide" id="s3" data-title="the multi-surface drift problem">
-  <div class="top"><span class="lbl"><span class="num">(02)</span>the drift</span><span class="tr">[ reverse engineering ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(02)</span>The drift</span><span class="tr">[ Reverse engineering ]</span></div>
   <div class="body">
-    <h2 class="t rise">three ways the design file <em>falls behind</em>.</h2>
+    <h2 class="t rise">Three ways the design file <em>falls behind</em>.</h2>
     <div class="cards">
-      <div class="card rise" style="--d:.2"><p class="card-k">01 / the canvas</p><p class="card-h">the figma canvas is an illusion.</p><p class="card-t">designers draw idealized happy paths. as features ship, gradient stops get hardcoded and custom drawables get patched into native builds.</p></div>
-      <div class="card rise" style="--d:.4"><p class="card-k">02 / the sprint</p><p class="card-h">sprint alignment friction.</p><p class="card-t">developers spend sprint time resolving inconsistent paddings, mismatched hex tokens and missing type definitions.</p></div>
-      <div class="card rise" style="--d:.6"><p class="card-k">03 / the review</p><p class="card-h">stakeholder review latency.</p><p class="card-t">leaders cannot judge static screenshots. they want to tap a real prototype on a real phone before signing off.</p></div>
+      <div class="card rise" style="--d:.2"><p class="card-k">01 / The canvas</p><p class="card-h">The Figma canvas is an illusion.</p><p class="card-t">Designers draw idealized happy paths. As features ship, gradient stops get hardcoded and custom drawables get patched into native builds.</p></div>
+      <div class="card rise" style="--d:.4"><p class="card-k">02 / The sprint</p><p class="card-h">Sprint alignment friction.</p><p class="card-t">Developers spend sprint time resolving inconsistent paddings, mismatched hex tokens and missing type definitions.</p></div>
+      <div class="card rise" style="--d:.6"><p class="card-k">03 / The review</p><p class="card-h">Stakeholder review latency.</p><p class="card-t">Leaders cannot judge static screenshots. They want to tap a real prototype on a real phone before signing off.</p></div>
     </div>
-    <p class="txt fade" style="--d:1">the fastest, most accurate source of truth is not the design tool. it is the <strong>compiled binary currently running in production</strong>.</p>
+    <p class="txt fade" style="--d:1">The fastest, most accurate source of truth is not the design tool. It is the <strong>compiled binary currently running in production</strong>.</p>
   </div>
-  <aside class="notes"><p>every product manager on a large consumer app meets the same three problems.</p><p>first, the design canvas is an illusion. designers create idealized, happy-path wireframes, and as features ship week after week the production app diverges. new gradient stops are hardcoded, custom android drawables are patched into native builds, and the design file becomes an out-of-date artifact.</p><p>second, sprint friction: frontend developers spend sprint time resolving inconsistent paddings, mismatched hex tokens and missing typography definitions between design files and code.</p><p>third, review latency: leadership and brand directors cannot evaluate static screenshots. they want to touch real interactive prototypes on physical devices before signing off.</p><p>if your prototyping waits for someone to tidy up a 200-page design file, you are already slow. the compiled binary is the faster, more accurate source.</p></aside>
+  <aside class="notes"><p>Every product manager on a large consumer app meets the same three problems.</p><p>First, the design canvas is an illusion. Designers create idealized, happy-path wireframes, and as features ship week after week the production app diverges. New gradient stops are hardcoded, custom Android drawables are patched into native builds, and the design file becomes an out-of-date artifact.</p><p>Second, sprint friction: frontend developers spend sprint time resolving inconsistent paddings, mismatched hex tokens and missing typography definitions between design files and code.</p><p>Third, review latency: leadership and brand directors cannot evaluate static screenshots. They want to touch real interactive prototypes on physical devices before signing off.</p><p>If your prototyping waits for someone to tidy up a 200-page design file, you are already slow. The compiled binary is the faster, more accurate source.</p></aside>
 </section>
 
 <section class="slide" id="s4" data-title="the extraction workflow">
-  <div class="top"><span class="lbl"><span class="num">(03)</span>the workflow</span><span class="tr">[ reverse engineering ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(03)</span>The workflow</span><span class="tr">[ Reverse engineering ]</span></div>
   <div class="body">
-    <h2 class="t rise">pull the styles from the <em>live app</em>, not by eye.</h2>
+    <h2 class="t rise">Pull the styles from the <em>live app</em>, not by eye.</h2>
     <div class="bp-row">
       <div class="fade" style="--d:.2"><figure class="bp flowchart-whiteboard-box">
-  <div class="bp-bar"><span>binary harvesting &amp; edge prototyping</span><span class="bp-tag">systems architecture</span></div>
+  <div class="bp-bar"><span>Binary harvesting &amp; edge prototyping</span><span class="bp-tag">Systems architecture</span></div>
   <div class="bp-body scroller">
 <svg class="flowchart-svg" viewBox="0 0 780 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flowchart-bin-title flowchart-bin-desc">
-<title id="flowchart-bin-title">binary harvesting and parallel extraction lanes diagram</title>
-<desc id="flowchart-bin-desc">blueprint parallel-lane diagram: a production client apk source hub on the left feeds a zip stream and asset harvester that splits into two parallel horizontal extraction lanes (the top vector lane parses android vector xml into a lossless svg asset library; the bottom token lane runs an asset and font audit to generate design-tokens.css); both lanes merge cleanly on the right into the prototype access gate and deliver a verified mobile prototype for stakeholder sign-off.</desc>
+<title id="flowchart-bin-title">Binary harvesting and parallel extraction lanes diagram</title>
+<desc id="flowchart-bin-desc">Blueprint parallel-lane diagram: a production client APK source hub on the left feeds a zip stream and asset harvester that splits into two parallel horizontal extraction lanes (the top vector lane parses Android vector XML into a lossless svg asset library; the bottom token lane runs an asset and font audit to generate design-tokens.css); both lanes merge cleanly on the right into the prototype access gate and deliver a verified mobile prototype for stakeholder sign-off.</desc>
 <defs>
-<marker id="flowchart-bin-arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8c897e" /></marker>
-<marker id="flowchart-bin-arrow-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2e6844" /></marker>
+<marker id="flowchart-bin-arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8c897e"></path></marker>
+<marker id="flowchart-bin-arrow-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2e6844"></path></marker>
 </defs>
-<rect width="100%" height="100%" fill="var(--bg-surface, #F2F2ED)" />
+<rect width="100%" height="100%" fill="var(--bg-surface, #F2F2ED)"></rect>
 <!-- Col 1 -> Col 2 -->
-<path d="M 116 152 L 138 152" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-bin-arrow-gray)" />
+<path d="M 116 152 L 138 152" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-bin-arrow-gray)"></path>
 <!-- Col 2 Split -> Top Vector Lane (y=76) & Bottom Token Lane (y=228) -->
-<path d="M 252 138 L 260 138 Q 266 138 266 130 L 266 84 Q 266 76 274 76 L 280 76" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-bin-arrow-gray)" />
-<path d="M 252 166 L 260 166 Q 266 166 266 174 L 266 220 Q 266 228 274 228 L 280 228" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-bin-arrow-gray)" />
+<path d="M 252 138 L 260 138 Q 266 138 266 130 L 266 84 Q 266 76 274 76 L 280 76" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-bin-arrow-gray)"></path>
+<path d="M 252 166 L 260 166 Q 266 166 266 174 L 266 220 Q 266 228 274 228 L 280 228" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-bin-arrow-gray)"></path>
 <!-- Top Lane: Vector Parser -> Lossless SVG Assets -->
-<path d="M 400 76 L 418 76" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-bin-arrow-gray)" />
+<path d="M 400 76 L 418 76" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-bin-arrow-gray)"></path>
 <!-- Bottom Lane: Token & Font Audit -> design-tokens.css -->
-<path d="M 400 228 L 418 228" stroke="#8c897e" fill="none" stroke-width="1.2" marker-end="url(#flowchart-bin-arrow-gray)" />
+<path d="M 400 228 L 418 228" stroke="#8c897e" fill="none" stroke-width="1.2" marker-end="url(#flowchart-bin-arrow-gray)"></path>
 <!-- Parallel Lanes Merge -> Access Gate (Col 5) -->
-<path d="M 540 76 L 546 76 Q 552 76 552 84 L 552 132 Q 552 140 558 140 L 564 140" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-bin-arrow-gray)" />
-<path d="M 540 228 L 546 228 Q 552 228 552 220 L 552 172 Q 552 164 558 164 L 564 164" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-bin-arrow-gray)" />
+<path d="M 540 76 L 546 76 Q 552 76 552 84 L 552 132 Q 552 140 558 140 L 564 140" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-bin-arrow-gray)"></path>
+<path d="M 540 228 L 546 228 Q 552 228 552 220 L 552 172 Q 552 164 558 164 L 564 164" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-bin-arrow-gray)"></path>
 <!-- Access Gate (Col 5) -> Mobile Sign-Off (Col 6) -->
-<path d="M 656 152 L 672 152" stroke="#2e6844" stroke-width="1.6" fill="none" marker-end="url(#flowchart-bin-arrow-sage)" />
+<path d="M 656 152 L 672 152" stroke="#2e6844" stroke-width="1.6" fill="none" marker-end="url(#flowchart-bin-arrow-sage)"></path>
 
 <!-- Col 1: Production APK Input -->
-<polygon points="28,124 122,124 112,180 18,180" fill="var(--bg-card, #FFFFFF)" stroke="var(--border-active, #D4D4CE)" stroke-width="1.2" stroke-linejoin="round" />
-<text x="70" y="148" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">1. client apk</text>
-<text x="70" y="162" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.8" fill="var(--text-secondary, #555550)" text-anchor="middle">production build</text>
+<polygon points="28,124 122,124 112,180 18,180" fill="var(--bg-card, #FFFFFF)" stroke="var(--border-active, #D4D4CE)" stroke-width="1.2" stroke-linejoin="round"></polygon>
+<text x="70" y="148" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">1. Client APK</text>
+<text x="70" y="162" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.8" fill="var(--text-secondary, #555550)" text-anchor="middle">Production build</text>
 
 <!-- Col 2: ZIP Stream & Asset Harvester -->
-<rect x="138" y="124" width="114" height="56" rx="6" fill="var(--bg-card, #FFFFFF)" stroke="#9bb4c7" stroke-width="1.5" />
-<rect x="146" y="130" width="52" height="11" rx="2" fill="#e8eef3" stroke="#9bb4c7" stroke-width="0.8" />
-<text x="172" y="138" font-family="'JetBrains Mono', monospace" font-size="6.6" font-weight="700" fill="#2d4b63" text-anchor="middle">harvester</text>
-<text x="195" y="156" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">zip &amp; asset stream</text>
-<text x="195" y="169" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.5" fill="var(--text-secondary, #555550)" text-anchor="middle">res/drawable &amp; values</text>
+<rect x="138" y="124" width="114" height="56" rx="6" fill="var(--bg-card, #FFFFFF)" stroke="#9bb4c7" stroke-width="1.5"></rect>
+<rect x="146" y="130" width="52" height="11" rx="2" fill="#e8eef3" stroke="#9bb4c7" stroke-width="0.8"></rect>
+<text x="172" y="138" font-family="'JetBrains Mono', monospace" font-size="6.6" font-weight="700" fill="#2d4b63" text-anchor="middle">Harvester</text>
+<text x="195" y="156" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">Zip &amp; asset stream</text>
+<text x="195" y="169" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.5" fill="var(--text-secondary, #555550)" text-anchor="middle">Res/drawable &amp; values</text>
 
 <!-- Col 3 Top: Vector XML Parser -->
-<rect x="280" y="50" width="120" height="52" rx="6" fill="var(--bg-card, #FFFFFF)" stroke="var(--border-active, #D4D4CE)" stroke-width="1.2" />
-<text x="340" y="73" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">vector xml parser</text>
-<text x="340" y="87" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.8" fill="var(--text-secondary, #555550)" text-anchor="middle">pathdata &amp; fills to svg</text>
+<rect x="280" y="50" width="120" height="52" rx="6" fill="var(--bg-card, #FFFFFF)" stroke="var(--border-active, #D4D4CE)" stroke-width="1.2"></rect>
+<text x="340" y="73" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">Vector XML parser</text>
+<text x="340" y="87" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.8" fill="var(--text-secondary, #555550)" text-anchor="middle">Pathdata &amp; fills to svg</text>
 
 <!-- Col 4 Top: Lossless SVG Library (Data Cylinder) -->
-<path d="M 418 56 A 61 6 0 0 1 540 56 V 96 A 61 6 0 0 1 418 96 Z" fill="var(--bg-card, #FFFFFF)" stroke="#9bb4c7" stroke-width="1.5" />
-<path d="M 418 56 A 61 6 0 0 0 540 56" fill="none" stroke="#9bb4c7" stroke-width="1.5" />
-<rect x="426" y="58" width="54" height="11" rx="2" fill="#e8eef3" stroke="#9bb4c7" stroke-width="0.8" />
-<text x="453" y="66" font-family="'JetBrains Mono', monospace" font-size="6.6" font-weight="700" fill="#2d4b63" text-anchor="middle">svg library</text>
-<text x="479" y="82" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">lossless svg assets</text>
-<text x="479" y="94" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.5" fill="var(--text-secondary, #555550)" text-anchor="middle">tier badges &amp; icons</text>
+<path d="M 418 56 A 61 6 0 0 1 540 56 V 96 A 61 6 0 0 1 418 96 Z" fill="var(--bg-card, #FFFFFF)" stroke="#9bb4c7" stroke-width="1.5"></path>
+<path d="M 418 56 A 61 6 0 0 0 540 56" fill="none" stroke="#9bb4c7" stroke-width="1.5"></path>
+<rect x="426" y="58" width="54" height="11" rx="2" fill="#e8eef3" stroke="#9bb4c7" stroke-width="0.8"></rect>
+<text x="453" y="66" font-family="'JetBrains Mono', monospace" font-size="6.6" font-weight="700" fill="#2d4b63" text-anchor="middle">Svg library</text>
+<text x="479" y="82" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">Lossless svg assets</text>
+<text x="479" y="94" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.5" fill="var(--text-secondary, #555550)" text-anchor="middle">Tier badges &amp; icons</text>
 
 <!-- Col 3 Bottom: Token & Font Audit -->
-<rect x="280" y="202" width="120" height="52" rx="6" fill="var(--bg-card, #FFFFFF)" stroke="var(--border-active, #D4D4CE)" stroke-width="1.2" />
-<text x="340" y="225" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">2. token &amp; font audit</text>
-<text x="340" y="239" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.8" fill="var(--text-secondary, #555550)" text-anchor="middle">verify hex &amp; ttf glyphs</text>
+<rect x="280" y="202" width="120" height="52" rx="6" fill="var(--bg-card, #FFFFFF)" stroke="var(--border-active, #D4D4CE)" stroke-width="1.2"></rect>
+<text x="340" y="225" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">2. Token &amp; font audit</text>
+<text x="340" y="239" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.8" fill="var(--text-secondary, #555550)" text-anchor="middle">Verify hex &amp; ttf glyphs</text>
 
 <!-- Col 4 Bottom: design-tokens.css (Document Wave) -->
-<path d="M 418 208 Q 418 202 424 202 H 534 Q 540 202 540 208 V 248 C 512 242 490 254 468 250 S 434 244 418 249 Z" fill="var(--bg-card, #FFFFFF)" stroke="#c4bfb2" stroke-width="1.4" />
-<rect x="426" y="206" width="62" height="11" rx="2" fill="#f0ede6" stroke="#c4bfb2" stroke-width="0.8" />
-<text x="457" y="214" font-family="'JetBrains Mono', monospace" font-size="6.6" font-weight="700" fill="#5a5850" text-anchor="middle">design tokens</text>
-<text x="479" y="230" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">design-tokens.css</text>
-<text x="479" y="242" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.5" fill="var(--text-secondary, #555550)" text-anchor="middle">shell &amp; nav variables</text>
+<path d="M 418 208 Q 418 202 424 202 H 534 Q 540 202 540 208 V 248 C 512 242 490 254 468 250 S 434 244 418 249 Z" fill="var(--bg-card, #FFFFFF)" stroke="#c4bfb2" stroke-width="1.4"></path>
+<rect x="426" y="206" width="62" height="11" rx="2" fill="#f0ede6" stroke="#c4bfb2" stroke-width="0.8"></rect>
+<text x="457" y="214" font-family="'JetBrains Mono', monospace" font-size="6.6" font-weight="700" fill="#5a5850" text-anchor="middle">Design tokens</text>
+<text x="479" y="230" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">Design-tokens.css</text>
+<text x="479" y="242" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.5" fill="var(--text-secondary, #555550)" text-anchor="middle">Shell &amp; nav variables</text>
 
 <!-- Col 5: Prototype Access Gate (Hexagon) -->
-<polygon points="572,124 648,124 656,152 648,180 572,180 564,152" fill="var(--bg-card, #FFFFFF)" stroke="#d99b82" stroke-width="1.5" stroke-linejoin="round" />
-<rect x="576" y="129" width="64" height="11" rx="2" fill="#f7ede6" stroke="#d99b82" stroke-width="0.8" />
-<text x="608" y="137" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="700" fill="#8a3b1e" text-anchor="middle">access control</text>
-<text x="610" y="155" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">access gate</text>
-<text x="610" y="168" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.5" fill="var(--text-secondary, #555550)" text-anchor="middle">private preview</text>
+<polygon points="572,124 648,124 656,152 648,180 572,180 564,152" fill="var(--bg-card, #FFFFFF)" stroke="#d99b82" stroke-width="1.5" stroke-linejoin="round"></polygon>
+<rect x="576" y="129" width="64" height="11" rx="2" fill="#f7ede6" stroke="#d99b82" stroke-width="0.8"></rect>
+<text x="608" y="137" font-family="'JetBrains Mono', monospace" font-size="6.5" font-weight="700" fill="#8a3b1e" text-anchor="middle">Access control</text>
+<text x="610" y="155" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">Access gate</text>
+<text x="610" y="168" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.5" fill="var(--text-secondary, #555550)" text-anchor="middle">Private preview</text>
 
 <!-- Col 6: Stakeholder Sign-Off on Verified Mobile Prototype -->
-<rect x="672" y="126" width="96" height="52" rx="26" fill="#f4f8f5" stroke="#5b8a6d" stroke-width="1.5" />
-<text x="720" y="149" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.2" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">3. mobile sign-off</text>
-<text x="720" y="162" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.4" fill="#244b35" text-anchor="middle">verified on device</text>
+<rect x="672" y="126" width="96" height="52" rx="26" fill="#f4f8f5" stroke="#5b8a6d" stroke-width="1.5"></rect>
+<text x="720" y="149" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.2" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">3. Mobile sign-off</text>
+<text x="720" y="162" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.4" fill="#244b35" text-anchor="middle">Verified on device</text>
 
 <!-- Legend -->
-<line x1="28" y1="284" x2="752" y2="284" stroke="var(--border-active, #D4D4CE)" stroke-width="1" />
-<text x="28" y="304" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="var(--text-secondary, #555550)" letter-spacing="0.1em">lines</text>
-<line x1="100" y1="300.5" x2="128" y2="300.5" stroke="#8c897e" stroke-width="1.2" marker-end="url(#flowchart-bin-arrow-gray)" />
-<text x="136" y="304" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">flow</text>
-<line x1="182" y1="300.5" x2="210" y2="300.5" stroke="#2e6844" stroke-width="1.6" marker-end="url(#flowchart-bin-arrow-sage)" />
-<text x="218" y="304" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">verified outcome</text>
-<text x="28" y="326" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="var(--text-secondary, #555550)" letter-spacing="0.1em">shapes</text>
-<polygon points="102,317 114,317 110,327 98,327" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1" />
-<text x="122" y="326" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">input</text>
-<rect x="175" y="317" width="16" height="10" rx="2" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1" />
-<text x="197" y="326" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">action</text>
-<path d="M 256 319 A 8 2 0 0 1 272 319 V 325 A 8 2 0 0 1 256 325 Z" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1" /><path d="M 256 319 A 8 2 0 0 0 272 319" fill="none" stroke="#8c897e" stroke-width="1" />
-<text x="278" y="326" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">data source</text>
-<path d="M 369 317 H 385 V 325 C 381 323 377 329 369 326 Z" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1" />
-<text x="391" y="326" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">document</text>
-<polygon points="467,317 475,317 479,322 475,327 467,327 463,322" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1" />
-<text x="485" y="326" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">control gate</text>
-<rect x="578" y="317" width="16" height="10" rx="5" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1" />
-<text x="600" y="326" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">start / end</text>
+<line x1="28" y1="284" x2="752" y2="284" stroke="var(--border-active, #D4D4CE)" stroke-width="1"></line>
+<text x="28" y="304" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="var(--text-secondary, #555550)" letter-spacing="0.1em">Lines</text>
+<line x1="100" y1="300.5" x2="128" y2="300.5" stroke="#8c897e" stroke-width="1.2" marker-end="url(#flowchart-bin-arrow-gray)"></line>
+<text x="136" y="304" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Flow</text>
+<line x1="182" y1="300.5" x2="210" y2="300.5" stroke="#2e6844" stroke-width="1.6" marker-end="url(#flowchart-bin-arrow-sage)"></line>
+<text x="218" y="304" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Verified outcome</text>
+<text x="28" y="326" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="var(--text-secondary, #555550)" letter-spacing="0.1em">Shapes</text>
+<polygon points="102,317 114,317 110,327 98,327" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1"></polygon>
+<text x="122" y="326" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Input</text>
+<rect x="175" y="317" width="16" height="10" rx="2" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1"></rect>
+<text x="197" y="326" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Action</text>
+<path d="M 256 319 A 8 2 0 0 1 272 319 V 325 A 8 2 0 0 1 256 325 Z" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1"></path><path d="M 256 319 A 8 2 0 0 0 272 319" fill="none" stroke="#8c897e" stroke-width="1"></path>
+<text x="278" y="326" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Data source</text>
+<path d="M 369 317 H 385 V 325 C 381 323 377 329 369 326 Z" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1"></path>
+<text x="391" y="326" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Document</text>
+<polygon points="467,317 475,317 479,322 475,327 467,327 463,322" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1"></polygon>
+<text x="485" y="326" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Control gate</text>
+<rect x="578" y="317" width="16" height="10" rx="5" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1"></rect>
+<text x="600" y="326" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Start / end</text>
 </svg>
   </div>
 </figure></div>
-      <div class="rise" style="--d:.6"><aside class="strip principle-strip" aria-label="how this flowchart maps to my principles"><p class="strip-h">how this maps to my principles</p><ol><li><b>murphy's law</b>assume the design file drifts, so tokens come from the shipped apk.</li><li><b>reka peluang</b>the access gate assumes unreleased features can leak, and keeps the prototype private.</li></ol><p class="strip-note">an editorial reading of the steps shown, not additional results.</p></aside></div>
+      <div class="rise" style="--d:.6"><aside class="strip principle-strip" aria-label="how this flowchart maps to my principles"><p class="strip-h">How this maps to my principles</p><ol><li><b>Murphy's law</b>Assume the design file drifts, so tokens come from the shipped APK.</li><li><b>Reka peluang</b>The access gate assumes unreleased features can leak, and keeps the prototype private.</li></ol><p class="strip-note">An editorial reading of the steps shown, not additional results.</p></aside></div>
     </div>
   </div>
-  <aside class="notes"><p>instead of guessing styles by eye, we built a small script that extracts design tokens directly from the android apk: vector graphics, fonts and hex colors straight from the production build.</p><p>the source apk splits into parallel extraction lanes, and the outputs meet at an access gate before any prototype is shared.</p></aside>
+  <aside class="notes"><p>Instead of guessing styles by eye, we built a small script that extracts design tokens directly from the Android APK: vector graphics, fonts and hex colors straight from the production build.</p><p>The source APK splits into parallel extraction lanes, and the outputs meet at an access gate before any prototype is shared.</p></aside>
 </section>
 
 <section class="slide" id="s5" data-title="android vectors are not web vectors">
-  <div class="top"><span class="lbl"><span class="num">(04)</span>execution a</span><span class="tr">[ reverse engineering ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(04)</span>Execution a</span><span class="tr">[ Reverse engineering ]</span></div>
   <div class="body">
     <div class="head">
-      <h2 class="t rise">android vectors are not <em>web</em> vectors.</h2>
-      <p class="sub rise" style="--d:.15">browsers cannot render vectordrawable xml. the extractor translates it into plain svg.</p>
+      <h2 class="t rise">Android vectors are not <em>web</em> vectors.</h2>
+      <p class="sub rise" style="--d:.15">Browsers cannot render vectordrawable XML. The extractor translates it into plain svg.</p>
     </div>
     <div class="row mid" style="--cols:1fr 340px">
       <div class="rise" style="--d:.35">
-        <p class="map-h"><span>vectordrawable xml</span><span></span><span>inline svg</span></p>
+        <p class="map-h"><span>Vectordrawable XML</span><span></span><span>Inline svg</span></p>
         <ul class="map">
           <li><code>android:viewportWidth</code><i>→</i><code>viewBox</code></li>
           <li><code>android:pathData</code><i>→</i><code>&lt;path d&gt;</code></li>
@@ -493,91 +492,91 @@ html[data-theme="dark"] .bp-body svg [fill="#a63822"]{fill:#d99b82!important}
         </ul>
       </div>
       <div class="card fade" style="--d:.7">
-        <p class="card-k">the extractor</p>
-        <p class="card-t"><code>scripts/extract_apk_design_system.py</code> parses the xml tree, maps the viewport to an svg viewbox and resolves color references into inline paths.</p>
+        <p class="card-k">The extractor</p>
+        <p class="card-t"><code>scripts/extract_apk_design_system.py</code> Parses the XML tree, maps the viewport to an svg viewbox and resolves color references into inline paths.</p>
       </div>
     </div>
   </div>
-  <aside class="notes"><p>building the extractor meant solving three concrete problems. the first is vectors.</p><p>android binaries encode vectors in an xml format with attributes like android:pathData and android:fillColor, and standard browsers cannot render them. the python extractor parses the xml tree, maps android:viewportWidth to the svg viewBox, and translates color resource references into inline svg paths.</p></aside>
+  <aside class="notes"><p>Building the extractor meant solving three concrete problems. The first is vectors.</p><p>Android binaries encode vectors in an XML format with attributes like Android:pathData and Android:fillColor, and standard browsers cannot render them. The Python extractor parses the XML tree, maps Android:viewportWidth to the svg viewBox, and translates color resource references into inline svg paths.</p></aside>
 </section>
 
 <section class="slide" id="s6" data-title="fonts, badges and a hardware-accurate shell">
-  <div class="top"><span class="lbl"><span class="num">(05)</span>execution b + c</span><span class="tr">[ reverse engineering ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(05)</span>Execution b + c</span><span class="tr">[ Reverse engineering ]</span></div>
   <div class="body">
-    <h2 class="t rise">ship the <em>real</em> fonts. frame it like a <em>real</em> phone.</h2>
+    <h2 class="t rise">Ship the <em>real</em> fonts. Frame it like a <em>real</em> phone.</h2>
     <div class="cards" style="--n:2">
       <div class="card rise" style="--d:.2">
-        <p class="card-k">b / typography &amp; brand assets</p>
-        <p class="card-h">no guessed font fallbacks.</p>
-        <p class="card-t">the exact font files shipped in the apk's <code>assets/fonts/</code> directory are pulled as-is. brand-critical assets, such as loyalty tier badges, partner logos and barcode glyphs, come out as clean, lossless vectors for the workspace design library.</p>
+        <p class="card-k">B / typography &amp; brand assets</p>
+        <p class="card-h">No guessed font fallbacks.</p>
+        <p class="card-t">The exact font files shipped in the APK's <code>assets/fonts/</code> directory are pulled as-is. Brand-critical assets, such as loyalty tier badges, partner logos and barcode glyphs, come out as clean, lossless vectors for the workspace design library.</p>
       </div>
       <div class="card rise" style="--d:.45">
-        <p class="card-k">c / <code>mobile-shell.js</code></p>
-        <p class="card-h">a hardware-accurate mobile shell.</p>
+        <p class="card-k">C / <code>mobile-shell.js</code></p>
+        <p class="card-h">A hardware-accurate mobile shell.</p>
         <ul>
-          <li>on desktop screens wider than 640px, the prototype mounts inside a realistic phone frame with notch rendering and drop shadows.</li>
-          <li>on a physical phone, the shell collapses and the prototype fills the viewport naturally.</li>
+          <li>On desktop screens wider than 640px, the prototype mounts inside a realistic phone frame with notch rendering and drop shadows.</li>
+          <li>On a physical phone, the shell collapses and the prototype fills the viewport naturally.</li>
         </ul>
       </div>
     </div>
   </div>
-  <aside class="notes"><p>second, typography and assets. rather than guessing web font fallbacks, we pull the exact font files shipped in the apk. brand-critical assets like loyalty tier badges, partner logos and barcode glyphs are extracted as lossless vectors and placed in the workspace design library.</p><p>third, the shell. when an executive opens a prototype link on a laptop, a full-width web layout feels wrong, because mobile experience is shaped by touch. mobile-shell.js mounts the prototype in a realistic phone frame on desktop, and collapses on a real phone so the prototype fills the screen.</p></aside>
+  <aside class="notes"><p>Second, typography and assets. Rather than guessing web font fallbacks, we pull the exact font files shipped in the APK. Brand-critical assets like loyalty tier badges, partner logos and barcode glyphs are extracted as lossless vectors and placed in the workspace design library.</p><p>Third, the shell. When an executive opens a prototype link on a laptop, a full-width web layout feels wrong, because mobile experience is shaped by touch. mobile-shell.js mounts the prototype in a realistic phone frame on desktop, and collapses on a real phone so the prototype fills the screen.</p></aside>
 </section>
 
 <section class="slide" id="s7" data-title="keeping unreleased prototypes private">
-  <div class="top"><span class="lbl"><span class="num">(06)</span>access</span><span class="tr">[ reverse engineering ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(06)</span>Access</span><span class="tr">[ Reverse engineering ]</span></div>
   <div class="body">
-    <h2 class="t rise">unreleased features stay <em>private</em>.</h2>
+    <h2 class="t rise">Unreleased features stay <em>private</em>.</h2>
     <div class="row mid" style="--cols:1fr 1fr">
-      <p class="txt rise" style="--d:.2">prototypes often show features that are not public yet. so they sit behind a <strong>lightweight access check</strong> instead of a full corporate login, and reviewers can still open them directly on their own phones.</p>
+      <p class="txt rise" style="--d:.2">Prototypes often show features that are not public yet. So they sit behind a <strong>lightweight access check</strong> instead of a full corporate login, and reviewers can still open them directly on their own phones.</p>
       <ul class="defs rise" style="--d:.45;--k:160px">
-        <li><b>assume</b><span>an unreleased feature can leak.</span></li>
-        <li><b>gate</b><span>a lightweight access check in front of every prototype.</span></li>
-        <li><b>keep</b><span>direct, on-device review for the people who need it.</span></li>
+        <li><b>Assume</b><span>An unreleased feature can leak.</span></li>
+        <li><b>Gate</b><span>A lightweight access check in front of every prototype.</span></li>
+        <li><b>Keep</b><span>Direct, on-device review for the people who need it.</span></li>
       </ul>
     </div>
   </div>
-  <aside class="notes"><p>prototypes often show features that are not public yet, so they sit behind a lightweight access check instead of a full corporate login. reviewers can still open them directly on their own phones.</p></aside>
+  <aside class="notes"><p>Prototypes often show features that are not public yet, so they sit behind a lightweight access check instead of a full corporate login. Reviewers can still open them directly on their own phones.</p></aside>
 </section>
 
 <section class="slide" id="s8" data-title="practical benefits">
-  <div class="top"><span class="lbl"><span class="num">(07)</span>benefits</span><span class="tr">[ reverse engineering ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(07)</span>Benefits</span><span class="tr">[ Reverse engineering ]</span></div>
   <div class="body">
-    <h2 class="t rise">what changed when prototypes used <em>production tokens</em>.</h2>
+    <h2 class="t rise">What changed when prototypes used <em>production tokens</em>.</h2>
     <div class="cards" style="--n:2">
-      <div class="card hot rise" style="--d:.2"><p class="card-k">hardware-accurate mobile previews</p><p class="card-t">stakeholders test on physical phones with realistic touch targets, navigation bars and modal sheets, settling layout and interaction questions before engineering sprints begin.</p></div>
-      <div class="card rise" style="--d:.4"><p class="card-k">reduced design token drift</p><p class="card-t">prototypes share the exact colors, font families and vector drawables already shipped in the apk, giving engineering direct css token parity instead of visual approximations.</p></div>
+      <div class="card hot rise" style="--d:.2"><p class="card-k">Hardware-accurate mobile previews</p><p class="card-t">Stakeholders test on physical phones with realistic touch targets, navigation bars and modal sheets, settling layout and interaction questions before engineering sprints begin.</p></div>
+      <div class="card rise" style="--d:.4"><p class="card-k">Reduced design token drift</p><p class="card-t">Prototypes share the exact colors, font families and vector drawables already shipped in the APK, giving engineering direct CSS token parity instead of visual approximations.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>two clear operational benefits came from moving off static mockups.</p><p>first, hardware-accurate previews: stakeholders test on their own phones, with realistic touch targets and sheets, and layout questions get resolved before sprints start.</p><p>second, less token drift: the prototypes use the same color variables, fonts and drawables as the shipped app, so engineering gets token parity rather than approximations.</p></aside>
+  <aside class="notes"><p>Two clear operational benefits came from moving off static mockups.</p><p>First, hardware-accurate previews: stakeholders test on their own phones, with realistic touch targets and sheets, and layout questions get resolved before sprints start.</p><p>Second, less token drift: the prototypes use the same color variables, fonts and drawables as the shipped app, so engineering gets token parity rather than approximations.</p></aside>
 </section>
 
 <section class="slide" id="s9" data-title="bridging design and production code">
-  <div class="top"><span class="lbl">summary</span><span class="tr">[ reverse engineering ]</span></div>
+  <div class="top"><span class="lbl">Summary</span><span class="tr">[ Reverse engineering ]</span></div>
   <div class="body mid">
     <div class="thesis rise">
-      <p>bridge design and engineering with real code.</p>
-      <p class="sub">clear requirements and working prototypes people can actually try beat vague documents tossed over a wall.</p>
+      <p>Bridge design and engineering with real code.</p>
+      <p class="sub">Clear requirements and working prototypes people can actually try beat vague documents tossed over a wall.</p>
     </div>
   </div>
-  <aside class="notes"><p>effective product work is not writing vague documents and tossing tickets over a wall. it is bridging design and engineering with real code, clear requirements, and working prototypes that stakeholders can actually try.</p></aside>
+  <aside class="notes"><p>Effective product work is not writing vague documents and tossing tickets over a wall. It is bridging design and engineering with real code, clear requirements, and working prototypes that stakeholders can actually try.</p></aside>
 </section>
 </div>
 </div>
 
 <div class="hud" id="hud">
-  <button type="button" id="b-prev" aria-label="previous slide">prev</button>
-  <button type="button" id="b-next" aria-label="next slide">next</button>
-  <button type="button" id="b-replay" aria-label="replay this slide">r replay</button>
-  <button type="button" id="b-notes" aria-label="toggle notes">n notes</button>
-  <button type="button" id="b-theme" aria-label="toggle theme">t theme</button>
-  <button type="button" id="b-full" aria-label="toggle fullscreen">f full</button>
+  <button type="button" id="b-prev" aria-label="previous slide">Prev</button>
+  <button type="button" id="b-next" aria-label="next slide">Next</button>
+  <button type="button" id="b-replay" aria-label="replay this slide">R replay</button>
+  <button type="button" id="b-notes" aria-label="toggle notes">N notes</button>
+  <button type="button" id="b-theme" aria-label="toggle theme">T theme</button>
+  <button type="button" id="b-full" aria-label="toggle fullscreen">F full</button>
   <a class="deck-back-link" href="../" aria-label="back to notes archive">← notes</a>
 </div>
-<div class="notespanel" id="np"><header>[ speaker notes ]</header><div class="nb" id="nb"></div></div>
+<div class="notespanel" id="np"><header>[ Speaker notes ]</header><div class="nb" id="nb"></div></div>
 
 <!-- visit counter: GoatCounter, no cookies, no personal data (ADR-039) -->
-<script data-goatcounter="https://naquuuu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
 <script>/* One-shot editorial motion for rebuilt SVG decks. Original diagram paths stay intact. */
 (function (global) {
   'use strict';
@@ -855,7 +854,9 @@ html[data-theme="dark"] .bp-body svg [fill="#a63822"]{fill:#d99b82!important}
   if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
 })();
 </script>
-<script src="../../assets/js/palette.js?v=20261103xyz"></script>
+
 <script src="mobile.js?v=20261014search"></script>
-</body>
-</html>
+
+
+<script data-goatcounter="https://naquuuu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>

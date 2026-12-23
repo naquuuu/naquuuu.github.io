@@ -1,0 +1,10 @@
+/* ielts study desk, in the magazine's paper and type */
+@import url(issue-fonts.css);
+:root{--paper:#ece8dc;--surface:#f6f3ea;--ink:#1d2f57;--muted:#3d4b6d;--line:#8f97a8;--accent:#14234a;--accent-dark:#14234a;--wash:#f6f3ea;--serif:Archivo,'Helvetica Neue',Arial,sans-serif;--mono:Archivo,Arial,sans-serif;font:500 100%/1.55 'Zen Kaku Gothic New','Segoe UI',sans-serif}
+body{background:#2b4a86 url(cut/denim.webp) 0 0/256px}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em!important}h1{color:#ece8dc;font-size:clamp(2.4rem,6vw,5rem)}
+main{background:none}.masthead,.hero,footer{color:#ece8dc}.masthead a,footer a{color:#ece8dc}.hero .lede,.hero .eyebrow,footer p{color:#ece8dc}.brand{font:700 1.3rem/1 Archivo,Arial,sans-serif;letter-spacing:-.03em}.masthead{border-color:rgba(236,232,220,.5)}
+.section{background:var(--paper);border:0;margin-top:1.5rem;padding:clamp(1.3rem,4vw,3rem)}.target-card{color:var(--ink);border-color:#d3202a}.day-panel{border-color:#d3202a}
+button,.button,input:not([type=checkbox]),select,textarea,.panel{border-radius:0!important}.primary{background:#d3202a;border-color:#d3202a}
+:is(button,.button):is(:hover,:focus-visible){background:#ffd23f!important;color:#14234a!important;border-color:#14234a}a:hover{background:#ffd23f;color:#14234a!important}
+.hero .button:not(.primary){background:#ece8dc;color:#14234a}

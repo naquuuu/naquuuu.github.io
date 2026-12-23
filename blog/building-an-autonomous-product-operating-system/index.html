@@ -1,19 +1,17 @@
-<!doctype html>
-<html lang="en" data-theme="light">
-<head>
+<!DOCTYPE html><html lang="en" data-theme="light"><head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>building a product operations workspace | naquuuu</title>
+<title>Building a product operations workspace | naquuuu</title>
 <meta name="description" content="a 9-slide deck showing how a product operations workspace turns a prompt into a reviewed BRD, flowchart and prototype through human checks.">
-<meta property="og:image" content="https://naquuuu.xyz/assets/img/naquuuu-og-card.png">
+<meta property="og:image" content="https://naquuuu.xyz/assets/img/naquuuu-issue-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="naquuuu share card: a studio portrait on warm paper with the naquuuu wordmark and the line matter + code.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="building a product operations workspace">
 <meta name="twitter:description" content="a 9-slide deck showing how a product operations workspace turns a prompt into a reviewed brd, flowchart and prototype through human checks.">
-<meta name="twitter:image" content="https://naquuuu.xyz/assets/img/naquuuu-og-card.png">
+<meta name="twitter:image" content="https://naquuuu.xyz/assets/img/naquuuu-issue-card.jpg">
 <meta name="theme-color" content="#fbfbfa">
 <link rel="canonical" href="https://naquuuu.xyz/blog/building-an-autonomous-product-operating-system/">
 <meta property="og:type" content="article">
@@ -46,9 +44,9 @@
 </script>
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=20260917i">
 <link rel="alternate icon" href="../../favicon.ico?v=20260917i">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@400..700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+
 <style>
 /* ==================================================================
    naquuuu systems notebook: building a product operations workspace
@@ -319,268 +317,269 @@ html[data-theme="dark"] .bp-body svg [fill="#a63822"]{fill:#d99b82!important}
 #s8 .defs li>span{font-size:21px}
 </style>
 <link rel="stylesheet" href="mobile.css?v=20261014search" media="screen and (max-width:760px)">
-<link rel="stylesheet" href="../../assets/css/palette.css?v=20261103xyz">
-</head>
+
+<link rel="stylesheet" href="../../assets/issue/deck.css?v=14da723c"></head>
 <body>
-<header class="essay-header"><aside class="ai-note" role="note"><span class="ai-note-label">ai note</span>this post was written by ai and might be wrong. check anything important and double check it with the blog owner before you rely on it.</aside></header>
+<a class="home-tab" href="../../blog/">naquuuu</a>
+<header class="essay-header"><aside class="ai-note" role="note"><span class="ai-note-label">AI note</span>this post was written by AI and might be wrong. Check anything important and double check it with the blog owner before you rely on it.</aside></header>
 <div class="viewport" id="vp">
 <div class="stage" id="stage">
 <section class="slide s1" id="s1" data-title="building a product operations workspace">
-  <div class="top"><span class="lbl">systems notebook</span><span class="tr">[ product operations ]</span></div>
+  <div class="top"><span class="lbl">Systems notebook</span><span class="tr">[ Product operations ]</span></div>
   <div class="body mid">
-    <p class="s1-kick rise">september 2026 · workspace design</p>
-    <h1 class="s1-h rise" style="--d:.15">building a product operations workspace:<br><em>reliable specs &amp; prototypes with ai workflows.</em></h1>
-    <p class="sub s1-sub rise" style="--d:.45">one prompt in. a reviewed brd, flowchart and prototype out, with human review and quality checks at every step.</p>
-    <p class="s1-by rise" style="--d:.7">krishna · product manager</p>
-    <p class="s1-disc rise" style="--d:.9"><b>[ ai note ]</b> this deck was written by ai and might be wrong. check anything important and double check it with the blog owner before you rely on it.</p>
+    <p class="s1-kick rise">September 2026 · workspace design</p>
+    <h1 class="s1-h rise" style="--d:.15">Building a product operations workspace:<br><em>reliable specs &amp; prototypes with AI workflows.</em></h1>
+    <p class="sub s1-sub rise" style="--d:.45">One prompt in. A reviewed BRD, flowchart and prototype out, with human review and quality checks at every step.</p>
+    <p class="s1-by rise" style="--d:.7">Krishna · product manager</p>
+    <p class="s1-disc rise" style="--d:.9"><b>[ AI note ]</b> this deck was written by AI and might be wrong. Check anything important and double check it with the blog owner before you rely on it.</p>
   </div>
-  <aside class="notes"><p>this deck walks through the product operations workspace i built: how a single prompt turns into a business requirements document, a system flowchart and an interactive prototype, and why the human review and quality checks matter more than the generation.</p></aside>
+  <aside class="notes"><p>This deck walks through the product operations workspace I built: how a single prompt turns into a business requirements document, a system flowchart and an interactive prototype, and why the human review and quality checks matter more than the generation.</p></aside>
 </section>
 
 <section class="slide" id="s2" data-title="the core thesis">
-  <div class="top"><span class="lbl"><span class="num">(01)</span>the thesis</span><span class="tr">[ product operations ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(01)</span>The thesis</span><span class="tr">[ Product operations ]</span></div>
   <div class="body">
-    <h2 class="t rise">generic prompts write <em>buzzwords</em>. structure writes specs.</h2>
+    <h2 class="t rise">Generic prompts write <em>buzzwords</em>. Structure writes specs.</h2>
     <div class="row mid" style="--cols:1fr 360px">
-      <p class="txt rise" style="--d:.2">asking a generic ai chatbot to write product requirements usually produces vague summaries full of buzzwords, missing api details and unclear scope. the workspace turns one prompt into a <strong>brd, system flowchart and interactive prototype</strong> through structured clarification, human review and automated quality checks.</p>
+      <p class="txt rise" style="--d:.2">Asking a generic AI chatbot to write product requirements usually produces vague summaries full of buzzwords, missing API details and unclear scope. The workspace turns one prompt into a <strong>BRD, system flowchart and interactive prototype</strong> through structured clarification, human review and automated quality checks.</p>
       <div class="ro rise" style="--d:.5">
-        <small>brd preparation per initiative</small>
+        <small>BRD preparation per initiative</small>
         <b>≈ 1 week → ≤ 1 day</b>
-        <span>with clarification, review and checks kept in the loop.</span>
+        <span>With clarification, review and checks kept in the loop.</span>
       </div>
     </div>
   </div>
-  <aside class="notes"><p>the thesis in thirty seconds. a generic chatbot gives you a vague summary with buzzwords, missing api details and unclear scope.</p><p>the workspace i built takes a single prompt and produces a brd, a system flowchart and an interactive prototype. brd preparation went from approximately one week to one day or less, because the clarification, the human review and the automated checks are built into the flow.</p></aside>
+  <aside class="notes"><p>The thesis in thirty seconds. A generic chatbot gives you a vague summary with buzzwords, missing API details and unclear scope.</p><p>The workspace I built takes a single prompt and produces a BRD, a system flowchart and an interactive prototype. BRD preparation went from approximately one week to one day or less, because the clarification, the human review and the automated checks are built into the flow.</p></aside>
 </section>
 
 <section class="slide" id="s3" data-title="why simple prompts fail">
-  <div class="top"><span class="lbl"><span class="num">(02)</span>the problem</span><span class="tr">[ product operations ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(02)</span>The problem</span><span class="tr">[ Product operations ]</span></div>
   <div class="body">
     <div class="head">
-      <h2 class="t rise">why simple prompts fail in <em>real</em> product work.</h2>
-      <p class="sub rise" style="--d:.15">at a large retail e-commerce platform, a complete brd, flowchart and testable prototype took about a week per initiative by hand.</p>
+      <h2 class="t rise">Why simple prompts fail in <em>real</em> product work.</h2>
+      <p class="sub rise" style="--d:.15">At a large retail e-commerce platform, a complete BRD, flowchart and testable prototype took about a week per initiative by hand.</p>
     </div>
     <div class="cards">
-      <div class="card rise" style="--d:.35"><p class="card-k">01 / the input</p><p class="card-h">raw stakeholder input is fragmented.</p><p class="card-t">a quick chat message, rough meeting notes, or an unprioritized wishlist with contradictory goals.</p></div>
-      <div class="card rise" style="--d:.55"><p class="card-k">02 / the draft</p><p class="card-h">chatbots produce superficial summaries.</p><p class="card-t">feed that brief to a chatbot and you get a generic document full of consultant filler.</p></div>
-      <div class="card rise" style="--d:.75"><p class="card-k">03 / the handoff</p><p class="card-h">engineers still lack actionable details.</p><p class="card-t">the schema, the timeout behavior and the billing edge cases are still unanswered.</p></div>
+      <div class="card rise" style="--d:.35"><p class="card-k">01 / The input</p><p class="card-h">Raw stakeholder input is fragmented.</p><p class="card-t">A quick chat message, rough meeting notes, or an unprioritized wishlist with contradictory goals.</p></div>
+      <div class="card rise" style="--d:.55"><p class="card-k">02 / The draft</p><p class="card-h">Chatbots produce superficial summaries.</p><p class="card-t">Feed that brief to a chatbot and you get a generic document full of consultant filler.</p></div>
+      <div class="card rise" style="--d:.75"><p class="card-k">03 / The handoff</p><p class="card-h">Engineers still lack actionable details.</p><p class="card-t">The schema, the timeout behavior and the billing edge cases are still unanswered.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>preparing a complete brd, system flowchart and testable prototype manually used to take approximately one week per initiative.</p><p>when teams try to speed that up with generic prompts, they hit predictable failures. the input is fragmented: a chat message, rough notes, a wishlist with contradictory goals. the chatbot then turns it into a generic document full of consultant filler. and engineers still lack the details they need to build.</p></aside>
+  <aside class="notes"><p>Preparing a complete BRD, system flowchart and testable prototype manually used to take approximately one week per initiative.</p><p>When teams try to speed that up with generic prompts, they hit predictable failures. The input is fragmented: a chat message, rough notes, a wishlist with contradictory goals. The chatbot then turns it into a generic document full of consultant filler. And engineers still lack the details they need to build.</p></aside>
 </section>
 
 <section class="slide" id="s4" data-title="what the engineer still asks">
-  <div class="top"><span class="lbl"><span class="num">(03)</span>the symptom</span><span class="tr">[ product operations ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(03)</span>The symptom</span><span class="tr">[ Product operations ]</span></div>
   <div class="body">
-    <h2 class="t rise">it reads fine. it <em>answers nothing</em>.</h2>
+    <h2 class="t rise">It reads fine. It <em>answers nothing</em>.</h2>
     <div class="doc crop rise" style="--d:.15;--t:.7">
-      <div class="doc-h"><span class="doc-ttl">brd: generic chatbot draft</span><span class="tag">illustrative</span></div>
+      <div class="doc-h"><span class="doc-ttl">BRD: generic chatbot draft</span><span class="tag">Illustrative</span></div>
       <ol class="doc-rows">
-        <li class="doc-r"><p class="doc-l"><b>vision:</b> <span class="pen" style="--d:1.2">an intuitive, scalable, ai-driven experience</span>.</p><p class="doc-n rise" style="--d:1.2;--t:.5">✕ consultant filler. nothing to build.</p></li>
-        <li class="doc-r"><p class="doc-l"><b>api:</b> <span class="pen" style="--d:1.8">integrates seamlessly with services</span>.</p><p class="doc-n rise" style="--d:1.8;--t:.5">✕ what is the exact json request and response schema?</p></li>
-        <li class="doc-r"><p class="doc-l"><b>reliability:</b> <span class="pen" style="--d:2.4">robust error handling</span>.</p><p class="doc-n rise" style="--d:2.4;--t:.5">✕ what happens when a transaction times out after 3,000 ms?</p></li>
-        <li class="doc-r"><p class="doc-l"><b>billing:</b> <span class="pen" style="--d:3">supports vouchers and points</span>.</p><p class="doc-n rise" style="--d:3;--t:.5">✕ how are discount vouchers stacked with loyalty points reconciled?</p></li>
+        <li class="doc-r"><p class="doc-l"><b>Vision:</b> <span class="pen" style="--d:1.2">an intuitive, scalable, AI-driven experience</span>.</p><p class="doc-n rise" style="--d:1.2;--t:.5">✕ consultant filler. Nothing to build.</p></li>
+        <li class="doc-r"><p class="doc-l"><b>API:</b> <span class="pen" style="--d:1.8">integrates seamlessly with services</span>.</p><p class="doc-n rise" style="--d:1.8;--t:.5">✕ what is the exact JSON request and response schema?</p></li>
+        <li class="doc-r"><p class="doc-l"><b>Reliability:</b> <span class="pen" style="--d:2.4">robust error handling</span>.</p><p class="doc-n rise" style="--d:2.4;--t:.5">✕ what happens when a transaction times out after 3,000 ms?</p></li>
+        <li class="doc-r"><p class="doc-l"><b>Billing:</b> <span class="pen" style="--d:3">supports vouchers and points</span>.</p><p class="doc-n rise" style="--d:3;--t:.5">✕ how are discount vouchers stacked with loyalty points reconciled?</p></li>
       </ol>
     </div>
-    <p class="foot-note rise" style="--d:.5">sample lines written for this slide. the red notes are the questions engineers asked.</p>
+    <p class="foot-note rise" style="--d:.5">Sample lines written for this slide. The red notes are the questions engineers asked.</p>
   </div>
-  <aside class="notes"><p>this is what the generic output looks like, written as a sample for the slide. the system will provide an intuitive, scalable, ai-driven experience. every line sounds fine.</p><p>and every line leaves the real questions open: what is the exact json schema, what happens when a database transaction times out after 3,000 milliseconds, and how does billing reconcile discount vouchers stacked with loyalty points.</p></aside>
+  <aside class="notes"><p>This is what the generic output looks like, written as a sample for the slide. The system will provide an intuitive, scalable, AI-driven experience. Every line sounds fine.</p><p>And every line leaves the real questions open: what is the exact JSON schema, what happens when a database transaction times out after 3,000 milliseconds, and how does billing reconcile discount vouchers stacked with loyalty points.</p></aside>
 </section>
 
 <section class="slide" id="s5" data-title="two approaches compared">
-  <div class="top"><span class="lbl"><span class="num">(04)</span>two approaches</span><span class="tr">[ product operations ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(04)</span>Two approaches</span><span class="tr">[ Product operations ]</span></div>
   <div class="body">
     <div class="head">
-      <h2 class="t rise">quick ideas vs. <em>structured workflows</em> with clear rules.</h2>
+      <h2 class="t rise">Quick ideas vs. <em>Structured workflows</em> with clear rules.</h2>
     </div>
     <div class="lanes">
       <div class="lane lane-bad rise" style="--d:.2">
-        <p class="lane-k">✕ generic chatbot prompts<span>unstructured drafting</span></p>
-        <ol class="chain" style="--d:.4"><li><span>unclear request</span></li><li><span>generic ai prompt</span></li><li><span>vague 10-page document</span></li><li><span>engineering rejection</span></li><li><span>weeks of clarification</span></li></ol>
+        <p class="lane-k">✕ generic chatbot prompts<span>Unstructured drafting</span></p>
+        <ol class="chain" style="--d:.4"><li><span>Unclear request</span></li><li><span>Generic AI prompt</span></li><li><span>Vague 10-page document</span></li><li><span>Engineering rejection</span></li><li><span>Weeks of clarification</span></li></ol>
       </div>
       <div class="lane lane-good rise" style="--d:1.1">
-        <p class="lane-k">✓ structured workspace<span>single prompt, human review</span></p>
-        <ol class="chain" style="--d:1.3"><li><span>raw brief</span></li><li><span>intake screening &amp; scope audit</span></li><li><span>api contract modeling</span></li><li><span>brd, flowchart &amp; prototype</span></li><li><span>human review &amp; checks</span></li><li><span>approved in ≤ 1 day</span></li></ol>
+        <p class="lane-k">✓ structured workspace<span>Single prompt, human review</span></p>
+        <ol class="chain" style="--d:1.3"><li><span>Raw brief</span></li><li><span>Intake screening &amp; scope audit</span></li><li><span>API contract modeling</span></li><li><span>BRD, flowchart &amp; prototype</span></li><li><span>Human review &amp; checks</span></li><li><span>Approved in ≤ 1 day</span></li></ol>
       </div>
     </div>
   </div>
-  <aside class="notes"><p>two ways to get from a brief to a deliverable.</p><p>the generic path: an unclear request goes into a generic prompt, a vague ten-page buzzword document comes out, engineering rejects it, and you spend weeks in clarification meetings.</p><p>the structured path: the raw brief goes through intake screening and a scope audit, then api contract modeling, then the brd, flowchart and prototype scaffold, then human review and quality checks, and an approved deliverable comes out in a day or less.</p></aside>
+  <aside class="notes"><p>Two ways to get from a brief to a deliverable.</p><p>The generic path: an unclear request goes into a generic prompt, a vague ten-page buzzword document comes out, engineering rejects it, and you spend weeks in clarification meetings.</p><p>The structured path: the raw brief goes through intake screening and a scope audit, then API contract modeling, then the BRD, flowchart and prototype scaffold, then human review and quality checks, and an approved deliverable comes out in a day or less.</p></aside>
 </section>
 
 <section class="slide" id="s6" data-title="inside the architecture">
-  <div class="top"><span class="lbl"><span class="num">(05)</span>the architecture</span><span class="tr">[ product operations ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(05)</span>The architecture</span><span class="tr">[ Product operations ]</span></div>
   <div class="body">
-    <h2 class="t rise">clarify, generate, <em>verify</em>, then hand to a human.</h2>
+    <h2 class="t rise">Clarify, generate, <em>verify</em>, then hand to a human.</h2>
     <div class="bp-row">
       <div class="fade" style="--d:.2"><figure class="bp flowchart-whiteboard-box">
-  <div class="bp-bar"><span>product operating system user action diagram</span><span class="bp-tag">systems architecture</span></div>
+  <div class="bp-bar"><span>Product operating system user action diagram</span><span class="bp-tag">Systems architecture</span></div>
   <div class="bp-body scroller">
 <svg class="flowchart-svg" viewBox="0 0 780 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flowchart-title flowchart-desc">
-<title id="flowchart-title">product operations workspace serpentine state machine diagram</title>
-<desc id="flowchart-desc">blueprint two-row serpentine state machine: row one moves left-to-right from raw brief submission through the intake gatekeeper and screener (with a screening flag loop back to clarify and resolve audit) to the strict scope manifest; the flow drops down on the right into row two and moves right-to-left through the soft api contract generator and typed contract schemas into the docx packaging engine, compiled brd draft, and verification decision diamond before exiting to the approved specification.</desc>
+<title id="flowchart-title">Product operations workspace serpentine state machine diagram</title>
+<desc id="flowchart-desc">Blueprint two-row serpentine state machine: row one moves left-to-right from raw brief submission through the intake gatekeeper and screener (with a screening flag loop back to clarify and resolve audit) to the strict scope manifest; the flow drops down on the right into row two and moves right-to-left through the soft API contract generator and typed contract schemas into the docx packaging engine, compiled BRD draft, and verification decision diamond before exiting to the approved specification.</desc>
 <defs>
-<marker id="flowchart-arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8c897e" /></marker>
-<marker id="flowchart-arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3b6989" /></marker>
-<marker id="flowchart-arrow-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2e6844" /></marker>
-<marker id="flowchart-arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a63822" /></marker>
+<marker id="flowchart-arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#8c897e"></path></marker>
+<marker id="flowchart-arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#3b6989"></path></marker>
+<marker id="flowchart-arrow-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2e6844"></path></marker>
+<marker id="flowchart-arrow-crimson" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#a63822"></path></marker>
 </defs>
-<rect width="100%" height="100%" fill="var(--bg-surface, #F2F2ED)" />
+<rect width="100%" height="100%" fill="var(--bg-surface, #F2F2ED)"></rect>
 <!-- ROW 1 CONNECTORS (Left -> Right) -->
-<path d="M 162 82 L 196 82" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-arrow-gray)" />
-<path d="M 384 82 L 418 82" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-arrow-gray)" />
-<path d="M 578 82 L 608 82" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-arrow-gray)" />
+<path d="M 162 82 L 196 82" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-arrow-gray)"></path>
+<path d="M 384 82 L 418 82" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-arrow-gray)"></path>
+<path d="M 578 82 L 608 82" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-arrow-gray)"></path>
 <!-- Screening Flag Loop (Over Top of Row 1): Gatekeeper -> Clarify -->
-<path d="M 290 56 L 290 30 Q 290 22 298 22 L 490 22 Q 498 22 498 30 L 498 56" stroke="#a63822" stroke-width="1.3" stroke-dasharray="4,3" fill="none" marker-end="url(#flowchart-arrow-crimson)" />
+<path d="M 290 56 L 290 30 Q 290 22 298 22 L 490 22 Q 498 22 498 30 L 498 56" stroke="#a63822" stroke-width="1.3" stroke-dasharray="4,3" fill="none" marker-end="url(#flowchart-arrow-crimson)"></path>
 <!-- Serpentine Turn (Right side Row 1 -> Row 2) -->
-<path d="M 680 108 L 680 186" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-arrow-gray)" />
+<path d="M 680 108 L 680 186" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-arrow-gray)"></path>
 <!-- ROW 2 CONNECTORS (Right -> Left) -->
-<path d="M 608 212 L 578 212" stroke="#3b6989" stroke-width="1.3" fill="none" marker-end="url(#flowchart-arrow-slate)" />
-<path d="M 418 212 L 388 212" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-arrow-gray)" />
-<path d="M 232 212 L 198 212" stroke="#2e6844" stroke-width="1.6" fill="none" marker-end="url(#flowchart-arrow-sage)" />
+<path d="M 608 212 L 578 212" stroke="#3b6989" stroke-width="1.3" fill="none" marker-end="url(#flowchart-arrow-slate)"></path>
+<path d="M 418 212 L 388 212" stroke="#8c897e" stroke-width="1.2" fill="none" marker-end="url(#flowchart-arrow-gray)"></path>
+<path d="M 232 212 L 198 212" stroke="#2e6844" stroke-width="1.6" fill="none" marker-end="url(#flowchart-arrow-sage)"></path>
 <!-- Failed Validation Loop (Bottom of Row 2 -> Clarify in Row 1) -->
-<path d="M 310 246 L 310 282 Q 310 290 318 290 L 490 290 Q 498 290 498 282 L 498 108" stroke="#a63822" stroke-width="1.3" stroke-dasharray="4,3" fill="none" marker-end="url(#flowchart-arrow-crimson)" />
+<path d="M 310 246 L 310 282 Q 310 290 318 290 L 490 290 Q 498 290 498 282 L 498 108" stroke="#a63822" stroke-width="1.3" stroke-dasharray="4,3" fill="none" marker-end="url(#flowchart-arrow-crimson)"></path>
 
 <!-- ROW 1 NODES -->
 <!-- 1. Submit Raw Brief (Input Parallelogram) -->
-<polygon points="36,56 168,56 156,108 24,108" fill="var(--bg-card, #FFFFFF)" stroke="var(--border-active, #D4D4CE)" stroke-width="1.2" stroke-linejoin="round" />
-<text x="96" y="79" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">1. submit raw brief</text>
-<text x="96" y="93" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="var(--text-secondary, #555550)" text-anchor="middle">slack or meeting notes</text>
+<polygon points="36,56 168,56 156,108 24,108" fill="var(--bg-card, #FFFFFF)" stroke="var(--border-active, #D4D4CE)" stroke-width="1.2" stroke-linejoin="round"></polygon>
+<text x="96" y="79" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">1. Submit raw brief</text>
+<text x="96" y="93" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="var(--text-secondary, #555550)" text-anchor="middle">Slack or meeting notes</text>
 <!-- 2. Intake Gatekeeper (Control Gate Hexagon) -->
-<polygon points="208,56 372,56 384,82 372,108 208,108 196,82" fill="var(--bg-card, #FFFFFF)" stroke="#d99b82" stroke-width="1.5" stroke-linejoin="round" />
-<rect x="212" y="61" width="76" height="11" rx="2" fill="#f7ede6" stroke="#d99b82" stroke-width="0.8" />
-<text x="250" y="69" font-family="'JetBrains Mono', monospace" font-size="6.8" font-weight="700" fill="#8a3b1e" text-anchor="middle">intake gate</text>
-<text x="290" y="86" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">intake gatekeeper</text>
-<text x="290" y="98" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="var(--text-secondary, #555550)" text-anchor="middle">screen pii &amp; moscow scope</text>
+<polygon points="208,56 372,56 384,82 372,108 208,108 196,82" fill="var(--bg-card, #FFFFFF)" stroke="#d99b82" stroke-width="1.5" stroke-linejoin="round"></polygon>
+<rect x="212" y="61" width="76" height="11" rx="2" fill="#f7ede6" stroke="#d99b82" stroke-width="0.8"></rect>
+<text x="250" y="69" font-family="'JetBrains Mono', monospace" font-size="6.8" font-weight="700" fill="#8a3b1e" text-anchor="middle">Intake gate</text>
+<text x="290" y="86" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">Intake gatekeeper</text>
+<text x="290" y="98" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="var(--text-secondary, #555550)" text-anchor="middle">Screen pii &amp; moscow scope</text>
 <!-- 3. Clarify & Resolve Audit (Action) -->
-<rect x="418" y="56" width="160" height="52" rx="6" fill="var(--bg-card, #FFFFFF)" stroke="var(--border-active, #D4D4CE)" stroke-width="1.2" />
-<text x="498" y="79" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">2. clarify &amp; resolve</text>
-<text x="498" y="93" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="var(--text-secondary, #555550)" text-anchor="middle">edge cases &amp; timeouts</text>
+<rect x="418" y="56" width="160" height="52" rx="6" fill="var(--bg-card, #FFFFFF)" stroke="var(--border-active, #D4D4CE)" stroke-width="1.2"></rect>
+<text x="498" y="79" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">2. Clarify &amp; resolve</text>
+<text x="498" y="93" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="var(--text-secondary, #555550)" text-anchor="middle">Edge cases &amp; timeouts</text>
 <!-- 4. Strict Scope Manifest (Document Wave) -->
-<path d="M 608 62 Q 608 56 614 56 H 746 Q 752 56 752 62 V 102 C 718 96 694 108 668 104 S 628 98 608 103 Z" fill="var(--bg-card, #FFFFFF)" stroke="#c4bfb2" stroke-width="1.4" />
-<text x="680" y="79" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">scope manifest</text>
-<text x="680" y="92" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="var(--text-secondary, #555550)" text-anchor="middle">p0 vs out-of-scope</text>
+<path d="M 608 62 Q 608 56 614 56 H 746 Q 752 56 752 62 V 102 C 718 96 694 108 668 104 S 628 98 608 103 Z" fill="var(--bg-card, #FFFFFF)" stroke="#c4bfb2" stroke-width="1.4"></path>
+<text x="680" y="79" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">Scope manifest</text>
+<text x="680" y="92" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="var(--text-secondary, #555550)" text-anchor="middle">P0 vs out-of-scope</text>
 
 <!-- ROW 2 NODES (Right -> Left) -->
 <!-- 5. Soft API Contract Schemas (Data Cylinder at Right) -->
-<path d="M 608 192 A 72 6 0 0 1 752 192 V 232 A 72 6 0 0 1 608 232 Z" fill="var(--bg-card, #FFFFFF)" stroke="#9bb4c7" stroke-width="1.5" />
-<path d="M 608 192 A 72 6 0 0 0 752 192" fill="none" stroke="#9bb4c7" stroke-width="1.5" />
-<rect x="616" y="194" width="66" height="11" rx="2" fill="#e8eef3" stroke="#9bb4c7" stroke-width="0.8" />
-<text x="649" y="202" font-family="'JetBrains Mono', monospace" font-size="6.8" font-weight="700" fill="#2d4b63" text-anchor="middle">typed schemas</text>
-<text x="680" y="218" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">api contract generator</text>
-<text x="680" y="230" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="var(--text-secondary, #555550)" text-anchor="middle">json &amp; db state specs</text>
+<path d="M 608 192 A 72 6 0 0 1 752 192 V 232 A 72 6 0 0 1 608 232 Z" fill="var(--bg-card, #FFFFFF)" stroke="#9bb4c7" stroke-width="1.5"></path>
+<path d="M 608 192 A 72 6 0 0 0 752 192" fill="none" stroke="#9bb4c7" stroke-width="1.5"></path>
+<rect x="616" y="194" width="66" height="11" rx="2" fill="#e8eef3" stroke="#9bb4c7" stroke-width="0.8"></rect>
+<text x="649" y="202" font-family="'JetBrains Mono', monospace" font-size="6.8" font-weight="700" fill="#2d4b63" text-anchor="middle">Typed schemas</text>
+<text x="680" y="218" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">API contract generator</text>
+<text x="680" y="230" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="var(--text-secondary, #555550)" text-anchor="middle">JSON &amp; db state specs</text>
 <!-- 6. DOCX Packaging & BRD Draft (Document Wave at Center-Right) -->
-<path d="M 418 192 Q 418 186 424 186 H 572 Q 578 186 578 192 V 232 C 542 226 516 238 488 234 S 442 228 418 233 Z" fill="var(--bg-card, #FFFFFF)" stroke="#c4bfb2" stroke-width="1.4" />
-<rect x="426" y="190" width="76" height="11" rx="2" fill="#f0ede6" stroke="#c4bfb2" stroke-width="0.8" />
-<text x="464" y="198" font-family="'JetBrains Mono', monospace" font-size="6.8" font-weight="700" fill="#5a5850" text-anchor="middle">provisional spec</text>
-<text x="498" y="215" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">compiled brd draft</text>
-<text x="498" y="227" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="var(--text-secondary, #555550)" text-anchor="middle">docx packaging engine</text>
+<path d="M 418 192 Q 418 186 424 186 H 572 Q 578 186 578 192 V 232 C 542 226 516 238 488 234 S 442 228 418 233 Z" fill="var(--bg-card, #FFFFFF)" stroke="#c4bfb2" stroke-width="1.4"></path>
+<rect x="426" y="190" width="76" height="11" rx="2" fill="#f0ede6" stroke="#c4bfb2" stroke-width="0.8"></rect>
+<text x="464" y="198" font-family="'JetBrains Mono', monospace" font-size="6.8" font-weight="700" fill="#5a5850" text-anchor="middle">Provisional spec</text>
+<text x="498" y="215" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">Compiled BRD draft</text>
+<text x="498" y="227" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="var(--text-secondary, #555550)" text-anchor="middle">Docx packaging engine</text>
 <!-- 7. Verification Decision Diamond (Center-Left) -->
-<polygon points="232,212 310,178 388,212 310,246" fill="var(--bg-card, #FFFFFF)" stroke="var(--border-active, #D4D4CE)" stroke-width="1.2" stroke-linejoin="round" />
-<text x="310" y="210" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">passes audit?</text>
-<text x="310" y="222" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.8" fill="var(--text-secondary, #555550)" text-anchor="middle">schema · logic · pii</text>
+<polygon points="232,212 310,178 388,212 310,246" fill="var(--bg-card, #FFFFFF)" stroke="var(--border-active, #D4D4CE)" stroke-width="1.2" stroke-linejoin="round"></polygon>
+<text x="310" y="210" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">Passes audit?</text>
+<text x="310" y="222" font-family="'Plus Jakarta Sans', sans-serif" font-size="7.8" fill="var(--text-secondary, #555550)" text-anchor="middle">Schema · logic · pii</text>
 <!-- 8. Approved Specification (Terminal Pill at Left) -->
-<rect x="28" y="186" width="170" height="52" rx="26" fill="#f4f8f5" stroke="#5b8a6d" stroke-width="1.5" />
-<text x="113" y="209" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">approved specification</text>
-<text x="113" y="223" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="#244b35" text-anchor="middle">ready for eng &amp; uat handoff</text>
+<rect x="28" y="186" width="170" height="52" rx="26" fill="#f4f8f5" stroke="#5b8a6d" stroke-width="1.5"></rect>
+<text x="113" y="209" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="700" fill="var(--text-primary, #111110)" text-anchor="middle">Approved specification</text>
+<text x="113" y="223" font-family="'Plus Jakarta Sans', sans-serif" font-size="8" fill="#244b35" text-anchor="middle">Ready for eng &amp; uat handoff</text>
 
 <!-- Loop Badges -->
-<rect x="348" y="16" width="92" height="12" rx="2" fill="var(--bg-surface, #F2F2ED)" stroke="var(--border-subtle, #E5E5DF)" stroke-width="0.8" />
-<text x="394" y="25" font-family="'JetBrains Mono', monospace" font-size="7.2" fill="#a63822" text-anchor="middle">[screening flag]</text>
-<rect x="348" y="284" width="112" height="12" rx="2" fill="var(--bg-surface, #F2F2ED)" stroke="var(--border-subtle, #E5E5DF)" stroke-width="0.8" />
-<text x="404" y="293" font-family="'JetBrains Mono', monospace" font-size="7.2" fill="#a63822" text-anchor="middle">[remediation loop]</text>
-<rect x="200" y="192" width="30" height="12" rx="2" fill="var(--bg-surface, #F2F2ED)" stroke="var(--border-subtle, #E5E5DF)" stroke-width="0.8" />
-<text x="215" y="201" font-family="'JetBrains Mono', monospace" font-size="7.2" fill="#244b35" text-anchor="middle">[pass]</text>
+<rect x="348" y="16" width="92" height="12" rx="2" fill="var(--bg-surface, #F2F2ED)" stroke="var(--border-subtle, #E5E5DF)" stroke-width="0.8"></rect>
+<text x="394" y="25" font-family="'JetBrains Mono', monospace" font-size="7.2" fill="#a63822" text-anchor="middle">[Screening flag]</text>
+<rect x="348" y="284" width="112" height="12" rx="2" fill="var(--bg-surface, #F2F2ED)" stroke="var(--border-subtle, #E5E5DF)" stroke-width="0.8"></rect>
+<text x="404" y="293" font-family="'JetBrains Mono', monospace" font-size="7.2" fill="#a63822" text-anchor="middle">[Remediation loop]</text>
+<rect x="200" y="192" width="30" height="12" rx="2" fill="var(--bg-surface, #F2F2ED)" stroke="var(--border-subtle, #E5E5DF)" stroke-width="0.8"></rect>
+<text x="215" y="201" font-family="'JetBrains Mono', monospace" font-size="7.2" fill="#244b35" text-anchor="middle">[Pass]</text>
 
 <!-- Legend -->
-<line x1="28" y1="322" x2="752" y2="322" stroke="var(--border-active, #D4D4CE)" stroke-width="1" />
-<text x="28" y="342" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="var(--text-secondary, #555550)" letter-spacing="0.1em">lines</text>
-<line x1="100" y1="338.5" x2="128" y2="338.5" stroke="#8c897e" stroke-width="1.2" marker-end="url(#flowchart-arrow-gray)" />
-<text x="136" y="342" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">flow</text>
-<line x1="182" y1="338.5" x2="210" y2="338.5" stroke="#3b6989" stroke-width="1.3" marker-end="url(#flowchart-arrow-slate)" />
-<text x="218" y="342" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">dependency</text>
-<line x1="301" y1="338.5" x2="329" y2="338.5" stroke="#2e6844" stroke-width="1.6" marker-end="url(#flowchart-arrow-sage)" />
-<text x="337" y="342" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">verified outcome</text>
-<line x1="457" y1="338.5" x2="485" y2="338.5" stroke="#a63822" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#flowchart-arrow-crimson)" />
-<text x="493" y="342" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">failure or risk path</text>
-<text x="28" y="364" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="var(--text-secondary, #555550)" letter-spacing="0.1em">shapes</text>
-<rect x="100" y="355" width="16" height="10" rx="5" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1" />
-<text x="122" y="364" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">start / end</text>
-<polygon points="215,355 227,355 223,365 211,365" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1" />
-<text x="233" y="364" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">input</text>
-<rect x="286" y="355" width="16" height="10" rx="2" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1" />
-<text x="308" y="364" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">action</text>
-<polygon points="367,360 375,354 383,360 375,366" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1" />
-<text x="389" y="364" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">decision</text>
-<polygon points="464,355 472,355 476,360 472,365 464,365 460,360" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1" />
-<text x="482" y="364" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">control gate</text>
-<path d="M 577 357 A 8 2 0 0 1 593 357 V 363 A 8 2 0 0 1 577 363 Z" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1" /><path d="M 577 357 A 8 2 0 0 0 593 357" fill="none" stroke="#8c897e" stroke-width="1" />
-<text x="599" y="364" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">data source</text>
-<path d="M 100 377 H 116 V 385 C 112 383 108 389 100 386 Z" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1" />
-<text x="122" y="386" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">document</text>
+<line x1="28" y1="322" x2="752" y2="322" stroke="var(--border-active, #D4D4CE)" stroke-width="1"></line>
+<text x="28" y="342" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="var(--text-secondary, #555550)" letter-spacing="0.1em">Lines</text>
+<line x1="100" y1="338.5" x2="128" y2="338.5" stroke="#8c897e" stroke-width="1.2" marker-end="url(#flowchart-arrow-gray)"></line>
+<text x="136" y="342" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Flow</text>
+<line x1="182" y1="338.5" x2="210" y2="338.5" stroke="#3b6989" stroke-width="1.3" marker-end="url(#flowchart-arrow-slate)"></line>
+<text x="218" y="342" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Dependency</text>
+<line x1="301" y1="338.5" x2="329" y2="338.5" stroke="#2e6844" stroke-width="1.6" marker-end="url(#flowchart-arrow-sage)"></line>
+<text x="337" y="342" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Verified outcome</text>
+<line x1="457" y1="338.5" x2="485" y2="338.5" stroke="#a63822" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#flowchart-arrow-crimson)"></line>
+<text x="493" y="342" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Failure or risk path</text>
+<text x="28" y="364" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" fill="var(--text-secondary, #555550)" letter-spacing="0.1em">Shapes</text>
+<rect x="100" y="355" width="16" height="10" rx="5" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1"></rect>
+<text x="122" y="364" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Start / end</text>
+<polygon points="215,355 227,355 223,365 211,365" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1"></polygon>
+<text x="233" y="364" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Input</text>
+<rect x="286" y="355" width="16" height="10" rx="2" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1"></rect>
+<text x="308" y="364" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Action</text>
+<polygon points="367,360 375,354 383,360 375,366" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1"></polygon>
+<text x="389" y="364" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Decision</text>
+<polygon points="464,355 472,355 476,360 472,365 464,365 460,360" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1"></polygon>
+<text x="482" y="364" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Control gate</text>
+<path d="M 577 357 A 8 2 0 0 1 593 357 V 363 A 8 2 0 0 1 577 363 Z" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1"></path><path d="M 577 357 A 8 2 0 0 0 593 357" fill="none" stroke="#8c897e" stroke-width="1"></path>
+<text x="599" y="364" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Data source</text>
+<path d="M 100 377 H 116 V 385 C 112 383 108 389 100 386 Z" fill="var(--bg-card, #FFFFFF)" stroke="#8c897e" stroke-width="1"></path>
+<text x="122" y="386" font-family="'JetBrains Mono', monospace" font-size="10" fill="var(--text-secondary, #555550)">Document</text>
 </svg>
   </div>
 </figure></div>
-      <div class="rise" style="--d:.6"><aside class="strip principle-strip" aria-label="how this flowchart maps to my principles"><p class="strip-h">how this maps to my principles</p><ol><li><b>murphy's law</b>the intake gatekeeper screens pii and keys before any drafting starts.</li><li><b>reka peluang</b>step 2 answers edge cases, timeouts and pii flags before contracts are generated.</li><li><b>recovery</b>failed validation loops back to the operator for remediation instead of shipping.</li></ol><p class="strip-note">an editorial reading of the steps shown, not additional results.</p></aside></div>
+      <div class="rise" style="--d:.6"><aside class="strip principle-strip" aria-label="how this flowchart maps to my principles"><p class="strip-h">How this maps to my principles</p><ol><li><b>Murphy's law</b>The intake gatekeeper screens pii and keys before any drafting starts.</li><li><b>Reka peluang</b>Step 2 answers edge cases, timeouts and pii flags before contracts are generated.</li><li><b>Recovery</b>Failed validation loops back to the operator for remediation instead of shipping.</li></ol><p class="strip-note">An editorial reading of the steps shown, not additional results.</p></aside></div>
     </div>
   </div>
-  <aside class="notes"><p>starting from a single prompt, the workflow supports three linked outputs: a brd with given-when-then acceptance criteria and explicit scope boundaries, a system flowchart showing transitions, integrations and failure modes, and an interactive prototype that stakeholders can test on real devices.</p><p>crucially, the system does not produce approved, production-ready deliverables on its own. it relies on clarification steps, human judgment and quality checks at every transition, and failed validation loops back to the operator.</p></aside>
+  <aside class="notes"><p>Starting from a single prompt, the workflow supports three linked outputs: a BRD with given-when-then acceptance criteria and explicit scope boundaries, a system flowchart showing transitions, integrations and failure modes, and an interactive prototype that stakeholders can test on real devices.</p><p>Crucially, the system does not produce approved, production-ready deliverables on its own. It relies on clarification steps, human judgment and quality checks at every transition, and failed validation loops back to the operator.</p></aside>
 </section>
 
 <section class="slide" id="s7" data-title="four tiers">
-  <div class="top"><span class="lbl"><span class="num">(06)</span>four tiers</span><span class="tr">[ product operations ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(06)</span>Four tiers</span><span class="tr">[ Product operations ]</span></div>
   <div class="body">
-    <h2 class="t rise">four tiers between a brief and an <em>approved</em> spec.</h2>
+    <h2 class="t rise">Four tiers between a brief and an <em>approved</em> spec.</h2>
     <div class="pgrid rise" style="--d:.2">
-      <div class="pcol"><span class="pcol-n">01</span><p class="pcol-name">boundary audit &amp; intake gatekeeper</p><ul><li><b>screen</b>pii and private credentials redacted at intake.</li><li><b>scope</b>moscow: must, should, and won't-have.</li><li><b>probe</b>can a voucher exceed cart value? stack with tier points?</li></ul></div>
-      <div class="pcol"><span class="pcol-n">02</span><p class="pcol-name">specs, flowcharts &amp; prototypes</p><ul><li><b>brd</b>journeys, edge cases, soft api contracts, state machines.</li><li><b>flowchart</b>transitions, retry loops, integration points.</li><li><b>prototype</b>responsive html/css on real viewports.</li></ul></div>
-      <div class="pcol"><span class="pcol-n">03</span><p class="pcol-name">acceptance governance &amp; uat packaging</p><ul><li><b>bac</b>test matrices and staging uat sign-off documents.</li><li><b>docs</b>markdown compiled to styled word files, synced to shared drives.</li></ul></div>
-      <div class="pcol"><span class="pcol-n">04</span><p class="pcol-name">multi-stage verification &amp; sanitization</p><ul><li><b>contracts</b>business logic cross-checked against api models.</li><li><b>leaks</b>every document checked for personal data and credentials.</li><li><b>loop</b>failures quarantined and returned to the operator.</li></ul></div>
+      <div class="pcol"><span class="pcol-n">01</span><p class="pcol-name">Boundary audit &amp; intake gatekeeper</p><ul><li><b>Screen</b>Pii and private credentials redacted at intake.</li><li><b>Scope</b>Moscow: must, should, and won't-have.</li><li><b>Probe</b>Can a voucher exceed cart value? Stack with tier points?</li></ul></div>
+      <div class="pcol"><span class="pcol-n">02</span><p class="pcol-name">Specs, flowcharts &amp; prototypes</p><ul><li><b>BRD</b>Journeys, edge cases, soft API contracts, state machines.</li><li><b>Flowchart</b>Transitions, retry loops, integration points.</li><li><b>Prototype</b>Responsive html/css on real viewports.</li></ul></div>
+      <div class="pcol"><span class="pcol-n">03</span><p class="pcol-name">Acceptance governance &amp; uat packaging</p><ul><li><b>Bac</b>Test matrices and staging uat sign-off documents.</li><li><b>Docs</b>Markdown compiled to styled word files, synced to shared drives.</li></ul></div>
+      <div class="pcol"><span class="pcol-n">04</span><p class="pcol-name">Multi-stage verification &amp; sanitization</p><ul><li><b>Contracts</b>Business logic cross-checked against API models.</li><li><b>Leaks</b>Every document checked for personal data and credentials.</li><li><b>Loop</b>Failures quarantined and returned to the operator.</li></ul></div>
     </div>
   </div>
-  <aside class="notes"><p>tier one, the intake gatekeeper, audits raw context before anything is drafted. it scans briefs for indonesian pii and private credentials, splits fuzzy requirements into must-have, should-have and strictly out-of-scope won't-have items, and interrupts with edge-case questions. if a brief says users receive marketing vouchers, it asks: can a voucher discount exceed cart value, are vouchers stackable with member tier points, and what http error code is returned on concurrency collisions.</p><p>tier two scaffolds three synchronized artifacts: a brd with journeys, edge cases, soft api contracts and explicit state machines, for example pending reconciliation to invoiced to disputed; system flowcharts; and lightweight mobile prototypes.</p><p>tier three handles acceptance: berita acara acceptance documents with test matrices and uat sign-off, and markdown specs compiled into styled word documents placed in synced shared drives.</p><p>tier four keeps every artifact provisional until it clears validation: contract consistency, leak prevention, and an automated correction loop that quarantines failures and returns them to the operator.</p></aside>
+  <aside class="notes"><p>Tier one, the intake gatekeeper, audits raw context before anything is drafted. It scans briefs for Indonesian pii and private credentials, splits fuzzy requirements into must-have, should-have and strictly out-of-scope won't-have items, and interrupts with edge-case questions. If a brief says users receive marketing vouchers, it asks: can a voucher discount exceed cart value, are vouchers stackable with member tier points, and what HTTP error code is returned on concurrency collisions.</p><p>Tier two scaffolds three synchronized artifacts: a BRD with journeys, edge cases, soft API contracts and explicit state machines, for example pending reconciliation to invoiced to disputed; system flowcharts; and lightweight mobile prototypes.</p><p>Tier three handles acceptance: berita acara acceptance documents with test matrices and uat sign-off, and markdown specs compiled into styled word documents placed in synced shared drives.</p><p>Tier four keeps every artifact provisional until it clears validation: contract consistency, leak prevention, and an automated correction loop that quarantines failures and returns them to the operator.</p></aside>
 </section>
 
 <section class="slide" id="s8" data-title="the technology stack">
-  <div class="top"><span class="lbl"><span class="num">(07)</span>the stack</span><span class="tr">[ product operations ]</span></div>
+  <div class="top"><span class="lbl"><span class="num">(07)</span>The stack</span><span class="tr">[ Product operations ]</span></div>
   <div class="body">
-    <h2 class="t rise">ordinary tools, <em>strict</em> wiring.</h2>
+    <h2 class="t rise">Ordinary tools, <em>strict</em> wiring.</h2>
     <ul class="defs rise" style="--d:.2;--k:320px">
-      <li><b>agentic orchestration</b><span>google antigravity (agy) sdk and a custom multi-agent skill system in <code>.agents/skills/</code>.</span></li>
-      <li><b>specification layer</b><span>markdown-as-code versioned in git: pull request reviews, diffs and audit trails for product specs.</span></li>
-      <li><b>document generation</b><span>python <code>python-docx</code> engine with xml style injection.</span></li>
-      <li><b>sanitization &amp; linting</b><span>custom python regex analyzers that verify privacy compliance.</span></li>
-      <li><b>interactive prototyping</b><span>responsive html, css and svg mobile prototypes for pre-sprint alignment.</span></li>
+      <li><b>Agentic orchestration</b><span>Google antigravity (agy) SDK and a custom multi-agent skill system in <code>.agents/skills/</code>.</span></li>
+      <li><b>Specification layer</b><span>Markdown-as-code versioned in git: pull request reviews, diffs and audit trails for product specs.</span></li>
+      <li><b>Document generation</b><span>Python <code>python-docx</code> engine with XML style injection.</span></li>
+      <li><b>Sanitization &amp; linting</b><span>Custom Python regex analyzers that verify privacy compliance.</span></li>
+      <li><b>Interactive prototyping</b><span>Responsive HTML, CSS and svg mobile prototypes for pre-sprint alignment.</span></li>
     </ul>
   </div>
-  <aside class="notes"><p>the stack is deliberately ordinary. orchestration runs on the google antigravity sdk with a custom multi-agent skill system. specs are markdown versioned in git, so they get pull request reviews, diffs and audit trails like code.</p><p>documents are generated with python-docx, sanitization runs through custom python analyzers, and prototypes are plain html, css and svg.</p></aside>
+  <aside class="notes"><p>The stack is deliberately ordinary. Orchestration runs on the Google antigravity SDK with a custom multi-agent skill system. Specs are markdown versioned in git, so they get pull request reviews, diffs and audit trails like code.</p><p>Documents are generated with Python-docx, sanitization runs through custom Python analyzers, and prototypes are plain HTML, CSS and svg.</p></aside>
 </section>
 
 <section class="slide" id="s9" data-title="constrain before you generate">
-  <div class="top"><span class="lbl">the takeaway</span><span class="tr">[ product operations ]</span></div>
+  <div class="top"><span class="lbl">The takeaway</span><span class="tr">[ Product operations ]</span></div>
   <div class="body mid">
     <div class="thesis rise">
-      <p>constrain before you generate.</p>
-      <p class="sub">don't use ai as a chatbot for generic prose. give it strict scope, enforce edge-case audits, embed domain standards in the tools, and verify every output against engineering constraints.</p>
+      <p>Constrain before you generate.</p>
+      <p class="sub">Don't use AI as a chatbot for generic prose. Give it strict scope, enforce edge-case audits, embed domain standards in the tools, and verify every output against engineering constraints.</p>
     </div>
   </div>
-  <aside class="notes"><p>if you take one lesson from this system: do not use ai as a conversational chatbot to write generic prose.</p><p>give it strict scope boundaries, enforce edge-case audits, embed domain standards directly into the tools, and verify every output against engineering constraints. that is how you build specs that do not break in production.</p></aside>
+  <aside class="notes"><p>If you take one lesson from this system: do not use AI as a conversational chatbot to write generic prose.</p><p>Give it strict scope boundaries, enforce edge-case audits, embed domain standards directly into the tools, and verify every output against engineering constraints. That is how you build specs that do not break in production.</p></aside>
 </section>
 </div>
 </div>
 
 <div class="hud" id="hud">
-  <button type="button" id="b-prev" aria-label="previous slide">prev</button>
-  <button type="button" id="b-next" aria-label="next slide">next</button>
-  <button type="button" id="b-replay" aria-label="replay this slide">r replay</button>
-  <button type="button" id="b-notes" aria-label="toggle notes">n notes</button>
-  <button type="button" id="b-theme" aria-label="toggle theme">t theme</button>
-  <button type="button" id="b-full" aria-label="toggle fullscreen">f full</button>
+  <button type="button" id="b-prev" aria-label="previous slide">Prev</button>
+  <button type="button" id="b-next" aria-label="next slide">Next</button>
+  <button type="button" id="b-replay" aria-label="replay this slide">R replay</button>
+  <button type="button" id="b-notes" aria-label="toggle notes">N notes</button>
+  <button type="button" id="b-theme" aria-label="toggle theme">T theme</button>
+  <button type="button" id="b-full" aria-label="toggle fullscreen">F full</button>
   <a class="deck-back-link" href="../" aria-label="back to notes archive">← notes</a>
 </div>
-<div class="notespanel" id="np"><header>[ speaker notes ]</header><div class="nb" id="nb"></div></div>
+<div class="notespanel" id="np"><header>[ Speaker notes ]</header><div class="nb" id="nb"></div></div>
 
 <!-- visit counter: GoatCounter, no cookies, no personal data (ADR-039) -->
-<script data-goatcounter="https://naquuuu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
 <script>/* One-shot editorial motion for rebuilt SVG decks. Original diagram paths stay intact. */
 (function (global) {
   'use strict';
@@ -858,7 +857,9 @@ html[data-theme="dark"] .bp-body svg [fill="#a63822"]{fill:#d99b82!important}
   if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fit)}
 })();
 </script>
-<script src="../../assets/js/palette.js?v=20261103xyz"></script>
+
 <script src="mobile.js?v=20261014search"></script>
-</body>
-</html>
+
+
+<script data-goatcounter="https://naquuuu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
